@@ -14,7 +14,7 @@
    AQ_CONTENT_VERSION hai. Agar cache (IndexedDB) mein is se naya
    version para hai to wahi chalega; kharab/fail ho to bundled wala.
    Sirf baray/native changes par nayi APK chahiye hogi. */
-window.AQ_CONTENT_VERSION = 17;
+window.AQ_CONTENT_VERSION = 18;
 (function(){
   try{
     var cached = parseInt(localStorage.getItem('aq_upd_version')||'0',10);
@@ -2505,7 +2505,7 @@ window.AQ_CONTENT_VERSION = 17;
       </div>
       <div class="hgrid seerat-folders">
         <button class="htile wide" data-open="panel-seerat-books" data-type="seerat"><span class="sheen" aria-hidden="true"></span>><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><b>Books — <span lang="ur">کتابیں</span></b><span class="hsub" id="seeratBooksSub" lang="ur">الرحیق المختوم · The Sealed Nectar · شمائل ترمذی مع شرح خصائل نبوی</span></button>
-        <button class="htile wide" data-open="panel-seerat-video" data-type="seerat"><span class="sheen" aria-hidden="true"></span>><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><b>Seerat-un-Nabi Sallallahu Alaihi Wasallam — Video</b><span class="hsub" id="seeratVideoSub" lang="ur">قسط 1، حصہ 1 — واقعۂ فیل · یوٹیوب پر دیکھیں</span></button>
+        <button class="htile wide" data-open="panel-seerat-video" data-type="seerat"><span class="sheen" aria-hidden="true"></span>><svg class="ic" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><b>Seerat-un-Nabi Sallallahu Alaihi Wasallam — Video</b><span class="hsub" id="seeratVideoSub" lang="ur">ایپی سوڈ 1 اور ایپی سوڈ 2 — واقعۂ فیل · یوٹیوب پر دیکھیں</span></button>
       </div>
       <div class="reader" style="margin-top:14px">
         <div class="tr" style="margin-top:0" lang="ur" dir="rtl"><strong>اہم واقعات — سیرت کی تاریخ وار ترتیب</strong></div>
@@ -2564,10 +2564,16 @@ window.AQ_CONTENT_VERSION = 17;
       <!-- Qist-war list JS (SEERAT_VIDEO_EPISODES) se banti hai; ye static
            card sirf fallback hai taake link hamesha mojood rahe. -->
       <div id="seeratVideoList">
-        <a class="epcard live" href="https://youtu.be/6EELB8Esxys" target="_blank" rel="noopener" aria-label="Episode 1, Part 1 — Waqia-e-Feel — YouTube par dekhein">
-          <span class="eprow"><span class="epbadge">Episode 1 · Part 1</span><span class="epstatus" dir="ltr">▶ 10:32</span></span>
-          <span class="eptitle-ur" lang="ur" dir="rtl">قسط 1، حصہ 1 — واقعۂ فیل</span>
-          <span class="eptitle-roman">Episode 1, Part 1 — Waqia-e-Feel</span>
+        <a class="epcard live" href="https://youtu.be/6EELB8Esxys" target="_blank" rel="noopener" aria-label="Episode 1 — Waqia-e-Feel — YouTube par dekhein">
+          <span class="eprow"><span class="epbadge">Episode 1</span><span class="epstatus" dir="ltr">▶ 10:32</span></span>
+          <span class="eptitle-ur" lang="ur" dir="rtl">ایپی سوڈ 1 — واقعۂ فیل</span>
+          <span class="eptitle-roman">Episode 1 — Waqia-e-Feel</span>
+          <span class="epwatch" lang="ur">▶ یوٹیوب پر دیکھیں</span>
+        </a>
+        <a class="epcard live" href="https://youtu.be/09hN556i5b0" target="_blank" rel="noopener" aria-label="Episode 2 — Ababeel ka Lashkar, Hathiyon ka Anjam — YouTube par dekhein">
+          <span class="eprow"><span class="epbadge">Episode 2</span><span class="epstatus" dir="ltr">▶ 6:00</span></span>
+          <span class="eptitle-ur" lang="ur" dir="rtl">ایپی سوڈ 2 — ابابیل کا لشکر، ہاتھیوں کا انجام</span>
+          <span class="eptitle-roman">Episode 2 — Ababeel ka Lashkar, Hathiyon ka Anjam (Waqia-e-Feel)</span>
           <span class="epwatch" lang="ur">▶ یوٹیوب پر دیکھیں</span>
         </a>
       </div>
@@ -5928,11 +5934,16 @@ window.AQ_CONTENT_VERSION = 17;
      us par honest 'jald aa raha hai' state dikhta hai, koi dead link
      nahi. Mazhabi naam hamesha full form mein (Sir ka rule). */
   var SEERAT_VIDEO_EPISODES = [
-    { episode: 'Episode 1 · Part 1',
-      titleUr: 'قسط 1، حصہ 1 — واقعۂ فیل',
-      titleRoman: 'Episode 1, Part 1 — Waqia-e-Feel',
+    { episode: 'Episode 1',
+      titleUr: 'ایپی سوڈ 1 — واقعۂ فیل',
+      titleRoman: 'Episode 1 — Waqia-e-Feel',
       duration: '10:32',
-      youtubeUrl: 'https://youtu.be/6EELB8Esxys' }
+      youtubeUrl: 'https://youtu.be/6EELB8Esxys' },
+    { episode: 'Episode 2',
+      titleUr: 'ایپی سوڈ 2 — ابابیل کا لشکر، ہاتھیوں کا انجام',
+      titleRoman: 'Episode 2 — Ababeel ka Lashkar, Hathiyon ka Anjam (Waqia-e-Feel)',
+      duration: '6:00',
+      youtubeUrl: 'https://youtu.be/09hN556i5b0' }
   ];
   function seeratEpUrl(ep){
     var u = (ep.youtubeUrl || '').trim();
@@ -6030,7 +6041,7 @@ window.AQ_CONTENT_VERSION = 17;
           : liveEps[0].titleRoman + ' · watch on YouTube';
       } else if(liveEps.length){
         vs.textContent = ur
-          ? liveEps.length + ' قسطیں یوٹیوب پر موجود ہیں'
+          ? liveEps.length + ' ایپی سوڈ یوٹیوب پر موجود ہیں'
           : liveEps.length + ' episodes on YouTube';
       } else if(SEERAT_VIDEO_EPISODES.length){
         var firstEp = SEERAT_VIDEO_EPISODES[0];
