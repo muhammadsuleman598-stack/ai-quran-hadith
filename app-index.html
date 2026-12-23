@@ -14,12 +14,12 @@
    AQ_CONTENT_VERSION hai. Agar cache (IndexedDB) mein is se naya
    version para hai to wahi chalega; kharab/fail ho to bundled wala.
    Sirf baray/native changes par nayi APK chahiye hogi. */
-window.AQ_CONTENT_VERSION = 18;
+window.AQ_CONTENT_VERSION = 19;
 (function(){
   try{
     var cached = parseInt(localStorage.getItem('aq_upd_version')||'0',10);
     if(!(cached > window.AQ_CONTENT_VERSION)) return;
-    if(sessionStorage.getItem('aq_upd_swapped')) return;
+    if(sessionStorage.getItem('aq_upd_swapped')===String(cached)) return;
     document.documentElement.classList.add('aq-wait');
     var done=false;
     function show(){ if(!done){done=true;document.documentElement.classList.remove('aq-wait');} }
@@ -35,7 +35,7 @@ window.AQ_CONTENT_VERSION = 18;
         get.onsuccess=function(){
           var html=get.result;
           if(html && html.length>300000 && html.indexOf('Quran Ai')!==-1 && html.indexOf('</html>')!==-1){
-            sessionStorage.setItem('aq_upd_swapped','1');
+            sessionStorage.setItem('aq_upd_swapped',String(cached));
             document.open(); document.write(html); document.close();
           } else show();
         };
@@ -12789,14 +12789,16 @@ window.AQ_CONTENT_VERSION = 18;
 })();
 </script>
 <script>
-/* Auto-update checker: app khulne ke 4s baad background mein chhoti
-   version file check hoti hai (GitHub ai-quran-hadith repo, jahan se
-   Hadith files pehle se aati hain). Naya version mile to nayi
-   index.html download + verify (size/markers/sha256 agar diya ho)
-   karke IndexedDB mein save; agli dafa app khulne par wahi chalegi.
-   Offline/fail par khamoshi se purani wali chalti rehti hai. */
+/* Auto-update checker v19: app khulne ke 1.5s baad check, CDN cache
+   bypass ke liye har dafa naya ?t= lagta hai (raw.githubusercontent
+   5 minute cache rakhta hai, is liye purana version mil sakta tha).
+   Fail/no-update par 25s baad ek retry, app wapas samne aane par bhi
+   check. Naya version download+verify+save ho jaye to agar app abhi
+   khuli hai (60s ke andar) to usi waqt lag jata hai, dobara kholna
+   nahi parta; baad mein mile to toast aata hai. */
 (function(){
   var BASE='https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/';
+  var started=Date.now(), downloaded=false, checking=false, lastCheck=0;
   function idbSave(html,ver){
     return new Promise(function(res,rej){
       var req=indexedDB.open('aq-update',1);
@@ -12825,31 +12827,53 @@ window.AQ_CONTENT_VERSION = 18;
       return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
     }).catch(function(){return null});
   }
+  function bust(url){ return url+(url.indexOf('?')===-1?'?':'&')+'t='+Date.now(); }
   function check(){
-    if(!navigator.onLine) return;
+    if(downloaded||checking||!navigator.onLine) return;
+    if(Date.now()-lastCheck<10000) return;
+    checking=true; lastCheck=Date.now();
     var ctl=('AbortController' in window)?new AbortController():null;
-    var timer=ctl?setTimeout(function(){ctl.abort()},8000):null;
-    fetch(BASE+'app-update.json',{cache:'no-store',signal:ctl?ctl.signal:undefined})
+    var timer=ctl?setTimeout(function(){ctl.abort()},10000):null;
+    fetch(bust(BASE+'app-update.json'),{cache:'no-store',signal:ctl?ctl.signal:undefined})
     .then(function(r){ if(timer)clearTimeout(timer); if(!r.ok)throw 0; return r.json(); })
     .then(function(meta){
       var ver=parseInt(meta.version,10);
       var cached=parseInt(localStorage.getItem('aq_upd_version')||'0',10);
       if(!(ver>window.AQ_CONTENT_VERSION && ver>cached)) return null;
-      return fetch(meta.index_url||(BASE+'app-index.html'),{cache:'no-store'})
+      return fetch(bust(meta.index_url||(BASE+'app-index.html')),{cache:'no-store'})
         .then(function(r){ if(!r.ok)throw 0; return r.text(); })
         .then(function(html){
           if(!(html.length>300000 && html.indexOf('Quran Ai')!==-1 && html.indexOf('</html>')!==-1)) throw 0;
           return sha256hex(html).then(function(h){
             if(meta.sha256 && h && h!==meta.sha256) throw 0;
-            return idbSave(html,ver);
+            return idbSave(html,ver).then(function(){ return html; });
           });
         })
-        .then(function(){ toastUr('نیا اپڈیٹ آ گیا ہے — ایپ دوبارہ کھولیں، خود لگ جائے گا'); });
+        .then(function(html){
+          downloaded=true;
+          if(Date.now()-started<60000 && !document.hidden){
+            toastUr('نیا اپڈیٹ لگ گیا ہے');
+            setTimeout(function(){
+              try{sessionStorage.setItem('aq_upd_swapped',String(ver));}catch(e){}
+              document.open(); document.write(html); document.close();
+            },900);
+          } else {
+            toastUr('نیا اپڈیٹ آ گیا ہے — ایپ دوبارہ کھولیں، خود لگ جائے گا');
+          }
+        });
     })
-    .catch(function(){ /* offline/fail: purani wali chalti rahegi */ });
+    .catch(function(){ /* offline/fail: purani wali chalti rahegi */ })
+    .then(function(){ checking=false; });
   }
-  if(document.readyState==='complete') setTimeout(check,4000);
-  else window.addEventListener('load',function(){setTimeout(check,4000);});
+  function schedule(){
+    setTimeout(check,1500);
+    setTimeout(check,25000);
+  }
+  if(document.readyState==='complete') schedule();
+  else window.addEventListener('load',schedule);
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden) setTimeout(check,800);
+  });
 })();
 </script>
 </body>
