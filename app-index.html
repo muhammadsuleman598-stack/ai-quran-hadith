@@ -14,7 +14,7 @@
    AQ_CONTENT_VERSION hai. Agar cache (IndexedDB) mein is se naya
    version para hai to wahi chalega; kharab/fail ho to bundled wala.
    Sirf baray/native changes par nayi APK chahiye hogi. */
-window.AQ_CONTENT_VERSION = 19;
+window.AQ_CONTENT_VERSION = 20;
 (function(){
   try{
     var cached = parseInt(localStorage.getItem('aq_upd_version')||'0',10);
@@ -2409,6 +2409,22 @@ window.AQ_CONTENT_VERSION = 19;
   #view-more.on .lrow,.dua-folder,.dua-item{animation-duration:.3s!important}
   .view.on #quranGrid .tile:nth-child(n+5),.view.on .hgrid .htile:nth-child(n+5),
   #view-more.on .lrow:nth-of-type(n+5){animation-delay:.12s!important}
+  /* ===== PAGE ANIMATION NARAM (Sir Dec 23, 18:10 PKT recording) =====
+     Pehle tab badalne par page foran (bina transition) badal jata tha
+     aur tiles sirf .3s mein jhatke se aati theen, purana page
+     jhalakta tha. Ab naya page halka sa fade-in hota hai (.38s) aur
+     tiles .42s mein naram uth kar aati hain (pehle se ~1.4 guna,
+     zyada slow nahi — Sir correction 18:11 PKT). Sirf opacity/
+     transform, infinite animation koi nahi, lag fix barkarar. */
+  @keyframes viewIn{from{opacity:0}to{opacity:1}}
+  @keyframes tileIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .view.on,#pageView.on{animation:viewIn .38s cubic-bezier(.22,1,.36,1) both}
+  .view.on #quranGrid .tile,.view.on .hgrid .htile,.view.on .times-grid .pcard,
+  .view.on .status-row .st-item,.panel.on .bookcard,.panel.on .novel-card,
+  #view-more.on .lrow,.dua-folder,.dua-item{animation-duration:.42s!important}
+  @media (prefers-reduced-motion: reduce){
+    .view.on,#pageView.on{animation:none!important}
+  }
   html.aq-wait body{visibility:hidden}
 </style>
 </head>
