@@ -1,0 +1,32 @@
+{
+ "models/tilawa-v6-lite-int8/2/manifest.json": {
+  "bytes": 8604,
+  "sha256": "a44eb67b6aae10422ea540ae1d25abee5c6b65dfccd966e7aceac79bd2a6bf3d",
+  "chunks": 1
+ },
+ "models/tilawa-v6-lite-int8/2/model.onnx": {
+  "bytes": 25730001,
+  "sha256": "fa3afec750979740f4477cee9837f9fbe07290eea239e11743baddb06f19d8a0",
+  "chunks": 39
+ },
+ "models/tilawa-v6-verifier-int8/2/verifier.onnx": {
+  "bytes": 13692713,
+  "sha256": "292b3eb01361e3d6c43b4ab07f68770026708e74abd0f9b0a91fc95057299a2a",
+  "chunks": 21
+ },
+ "reference/ref-v6-45.json": {
+  "bytes": 2274422,
+  "sha256": "09d628ac59dde4dd5f2c6cb159a3019f1ac95761c012d2eea347991aadc8ee08",
+  "chunks": 4
+ },
+ "runtime/ort/1.30.0/ort-wasm-simd-threaded.jsep.mjs": {
+  "bytes": 46851,
+  "sha256": "709853412fd1ffc34247af1e73569227b5b79629c5ca3f59cc39cf7e500e4947",
+  "chunks": 1
+ },
+ "runtime/ort/1.30.0/ort-wasm-simd-threaded.jsep.wasm": {
+  "bytes": 28312028,
+  "sha256": "3ad23231b5bd6d9dda55a7f84606315e0bf35b6750c28ee993c987c54cacab0f",
+  "chunks": 42
+ }
+}
