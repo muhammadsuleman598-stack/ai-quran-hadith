@@ -11751,6 +11751,53 @@ window.AQ_CONTENT_VERSION = 21;
      hat gaye (404). Ab naya SDK 3.0 (v6 models, tilawa.dev/v6) CDN se
      lazy load hota hai; models bhi wahin se aate hain (~42MB pehli dafa,
      phir Cache API se offline). */
+  /* Sir order Dec 24: Tilawa model apne GitHub mirror se load ho
+     (ai-quran-hadith/tilawa-v6, base64 chunks), tilawa.dev fallback.
+     Model pehle hat chuka tha (v3 404), is liye apni copy pehle. */
+  var TC_MIRROR = 'https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/tilawa-v6/';
+  var TC_ORIGIN = 'https://tilawa.dev/v6/';
+  var tcChunksMeta = null;
+  function tcMirrorFetch(url){
+    var rel = url.slice(TC_MIRROR.length).split('?')[0];
+    function meta(){
+      if(tcChunksMeta) return Promise.resolve(tcChunksMeta);
+      return fetch(TC_MIRROR + 'chunks.json').then(function(r){ return r.json(); })
+        .then(function(m){ tcChunksMeta = m; return m; });
+    }
+    return meta().then(function(m){
+      var info = m[rel];
+      if(!info) throw new Error('mirror-missing');
+      var parts = [];
+      var chain = Promise.resolve();
+      for(var i = 0; i < info.chunks; i++){
+        (function(idx){
+          chain = chain.then(function(){
+            var n = ('00' + idx).slice(-3);
+            return fetch(TC_MIRROR + rel + '.b64.' + n)
+              .then(function(r){ if(!r.ok) throw new Error('chunk'); return r.text(); })
+              .then(function(t){ parts[idx] = t.trim(); });
+          });
+        })(i);
+      }
+      return chain.then(function(){
+        var bin = atob(parts.join(''));
+        var bytes = new Uint8Array(bin.length);
+        for(var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+        return new Response(bytes, { status: 200, headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(bytes.length) } });
+      });
+    }).catch(function(){ return fetch(TC_ORIGIN + rel); });
+  }
+  if(!window.__tcFetchWrapped){
+    window.__tcFetchWrapped = true;
+    var tcOrigFetch = window.fetch.bind(window);
+    window.fetch = function(input, init){
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      if(url.indexOf(TC_MIRROR) === 0 && url.indexOf('chunks.json') === -1 && url.indexOf('.b64.') === -1){
+        return tcMirrorFetch(url);
+      }
+      return tcOrigFetch(input, init);
+    };
+  }
   function tcLoadSdk(){
     if(window.TilawaSDK) return Promise.resolve(window.TilawaSDK);
     return import('https://esm.sh/@tilawa/core@3.0.0/web?deps=onnxruntime-web@1.30.0')
@@ -11771,6 +11818,7 @@ window.AQ_CONTENT_VERSION = 21;
       if(!tcTilawa){
         return SDK.createTilawa({
           telemetry: false,
+          assetBase: TC_MIRROR,
           /* APK mein ONNX runtime app ke andar bundle hai (assets/ort/);
              preview/web par tilawa.dev se aata hai (undefined = default). */
           wasmPaths: location.hostname === 'appassets.androidplatform.net'
@@ -12169,6 +12217,7 @@ window.AQ_CONTENT_VERSION = 21;
       if(!tcTilawa){
         return SDK.createTilawa({
           telemetry:false,
+          assetBase: TC_MIRROR,
           wasmPaths: location.hostname === 'appassets.androidplatform.net'
             ? 'https://appassets.androidplatform.net/www/assets/ort/' : undefined,
           onProgress: function(p){
