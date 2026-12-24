@@ -3116,7 +3116,7 @@ window.AQ_CONTENT_VERSION = 21;
     <!-- تلاوت چیک (Tilawat Check) — HY Dec 18, sirf preview: Tilawa SDK v5
          (lite tracker + pronunciation/tajweed word verifier). SDK aur models
          sirf "تلاوت شروع کریں" dabane par load hote hain (lazy); pehli dafa
-         ~36MB download, phir Cache API se offline. Ghalti pakki ho to lafz
+         ~42MB download, phir Cache API se offline. Ghalti pakki ho to lafz
          par laal nishan + mobile vibration. Arabic text app ke maujooda
          data se, bilkul waisa hi (lang="ar", Naskh); Urdu UI Nastaleeq. -->
     <div class="panel" id="panel-tilawat">
@@ -3145,7 +3145,7 @@ window.AQ_CONTENT_VERSION = 21;
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
           <span id="tcMicLabel" lang="ur" dir="rtl">تلاوت شروع کریں</span>
         </button>
-        <div class="tc-note" lang="ur" dir="rtl">پہلی دفعہ تقریباً 36MB ڈاؤن لوڈ ہوگا، اس کے بعد آف لائن چلے گا</div>
+        <div class="tc-note" lang="ur" dir="rtl">پہلی دفعہ تقریباً 42MB ڈاؤن لوڈ ہوگا، اس کے بعد آف لائن چلے گا</div>
         <div class="tc-prog" id="tcProg" hidden>
           <div class="tc-bar"><i id="tcBarFill"></i></div>
           <div class="tc-prog-txt" id="tcProgTxt" lang="ur" dir="rtl"></div>
@@ -3470,7 +3470,7 @@ window.AQ_CONTENT_VERSION = 21;
           <button class="mx-btn ghost" id="ncPrev" type="button">پچھلا حصہ</button>
           <button class="mx-btn ghost" id="ncNext" type="button">اگلا حصہ ›</button>
         </div>
-        <div class="mx-note" style="margin-top:10px">یہ مشق میں مدد ہے، استاد کا بدل نہیں۔ پہلی دفعہ سورۃ الفاتحہ کی چیک پر تقریباً 36MB ڈاؤن لوڈ ہوگا، اس کے بعد آف لائن چلے گا۔ آواز کہیں نہیں جاتی، چیک موبائل پر ہی ہوتی ہے۔</div>
+        <div class="mx-note" style="margin-top:10px">یہ مشق میں مدد ہے، استاد کا بدل نہیں۔ پہلی دفعہ سورۃ الفاتحہ کی چیک پر تقریباً 42MB ڈاؤن لوڈ ہوگا، اس کے بعد آف لائن چلے گا۔ آواز کہیں نہیں جاتی، چیک موبائل پر ہی ہوتی ہے۔</div>
       </div>
     </div>
 
@@ -11458,7 +11458,7 @@ window.AQ_CONTENT_VERSION = 21;
      assets/tilawa-sdk.js mein bundle. HY ne Dec 18 ko preview mein lagane
      ki ijazat di; main app/APK nahi chhua gaya.
      LAZY: SDK script aur models sirf "تلاوت شروع کریں" dabane par load
-     hote hain — app/Home/Quran section kholne par ~36MB download NAHI
+     hote hain — app/Home/Quran section kholne par ~42MB download NAHI
      hota. Pehli dafa lite tracker (~25MB) + pronunciation/tajweed word
      verifier (~2.3MB) + Quran reference (~8.5MB) tilawa.dev se aata hai,
      phir Cache API se offline. telemetry:false — awaz kahin nahi jati,
@@ -11746,6 +11746,20 @@ window.AQ_CONTENT_VERSION = 21;
       tcFail('مائیک نہیں مل سکا — موبائل/براؤزر میں مائیک آن کر کے دوبارہ کوشش کریں۔', true);
     }
   }
+  /* Tilawa SDK loader — Dec 24 fix: purana bundle (@tilawa/core 2.5.1,
+     assets/tilawa-sdk.js) tilawa.dev/v3 models mangta tha jo server se
+     hat gaye (404). Ab naya SDK 3.0 (v6 models, tilawa.dev/v6) CDN se
+     lazy load hota hai; models bhi wahin se aate hain (~42MB pehli dafa,
+     phir Cache API se offline). */
+  function tcLoadSdk(){
+    if(window.TilawaSDK) return Promise.resolve(window.TilawaSDK);
+    return import('https://esm.sh/@tilawa/core@3.0.0/web?deps=onnxruntime-web@1.30.0')
+      .then(function(mod){
+        if(mod && mod.createTilawa){ window.TilawaSDK = mod; return mod; }
+        throw new Error('sdk-load');
+      })
+      .catch(function(){ throw new Error('sdk-load'); });
+  }
   function tcStart(){
     tcState = 'loading';
     tcSetPickersEnabled(false);
@@ -11753,35 +11767,9 @@ window.AQ_CONTENT_VERSION = 21;
     tcEl('tcRetry').hidden = true;
     tcResetMarks();
     tcStatus('تیار ہو رہا ہے… پہلی دفعہ ڈاؤن لوڈ میں وقت لگ سکتا ہے۔');
-    /* SDK bundle MODULE hai (onnxruntime-web ke import.meta ki wajah se
-       classic <script> mein parse fail ho jata tha — Dec 18 v5 APK bug:
-       "Tilawat Check load nahi ho saka"). type=module se load karo;
-       bundle window.TilawaSDK set karta hai. */
-    var sdkReady = window.TilawaSDK
-      ? Promise.resolve(window.TilawaSDK)
-      : new Promise(function(resolve, reject){
-          var done = false;
-          var timer = setTimeout(function(){
-            if(!done){ done = true; reject(new Error('sdk-load')); }
-          }, 120000);
-          var sc = document.createElement('script');
-          sc.type = 'module';
-          sc.src = 'assets/tilawa-sdk.js';
-          sc.onload = function(){
-            if(done) return; done = true; clearTimeout(timer);
-            if(window.TilawaSDK) resolve(window.TilawaSDK);
-            else reject(new Error('sdk-load'));
-          };
-          sc.onerror = function(){
-            if(done) return; done = true; clearTimeout(timer);
-            reject(new Error('sdk-load'));
-          };
-          document.head.appendChild(sc);
-        });
-    sdkReady.then(function(SDK){
+    tcLoadSdk().then(function(SDK){
       if(!tcTilawa){
         return SDK.createTilawa({
-          tier: 'lite',
           telemetry: false,
           /* APK mein ONNX runtime app ke andar bundle hai (assets/ort/);
              preview/web par tilawa.dev se aata hai (undefined = default). */
@@ -11814,8 +11802,7 @@ window.AQ_CONTENT_VERSION = 21;
         tcFail('تلاوت چیک لوڈ نہیں ہو سکا — انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔ باقی ایپ ویسے ہی چلتی رہے گی۔', true);
         return;
       }
-      tcFail('ڈاؤن لوڈ/تیاری میں مسئلہ آیا — انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔ باقی ایپ ویسے ہی چلتی رہے گی۔'
-        + (e && e.message ? ' (' + e.message + ')' : ''), true);
+      tcFail('ڈاؤن لوڈ/تیاری میں مسئلہ آیا — انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔ باقی ایپ ویسے ہی چلتی رہے گی۔', true);
     });
   }
   function tcStop(){
@@ -12126,21 +12113,7 @@ window.AQ_CONTENT_VERSION = 21;
     }
   }
   /* Quran wala hissa: Tilawat Check ka hi Tilawa system */
-  function ncLoadSdk(){
-    if(window.TilawaSDK) return Promise.resolve(window.TilawaSDK);
-    return new Promise(function(resolve, reject){
-      var done = false;
-      var timer = setTimeout(function(){ if(!done){ done = true; reject(new Error('sdk-load')); } }, 120000);
-      var sc = document.createElement('script');
-      sc.type = 'module'; sc.src = 'assets/tilawa-sdk.js';
-      sc.onload = function(){
-        if(done) return; done = true; clearTimeout(timer);
-        if(window.TilawaSDK) resolve(window.TilawaSDK); else reject(new Error('sdk-load'));
-      };
-      sc.onerror = function(){ if(done) return; done = true; clearTimeout(timer); reject(new Error('sdk-load')); };
-      document.head.appendChild(sc);
-    });
-  }
+  function ncLoadSdk(){ return tcLoadSdk(); }
   function ncWordEl(ref){
     if(!ref) return null;
     return mxEl('ncw-' + ref.surah + '-' + ref.ayah + '-' + ref.word);
@@ -12195,7 +12168,7 @@ window.AQ_CONTENT_VERSION = 21;
     ncLoadSdk().then(function(SDK){
       if(!tcTilawa){
         return SDK.createTilawa({
-          tier:'lite', telemetry:false,
+          telemetry:false,
           wasmPaths: location.hostname === 'appassets.androidplatform.net'
             ? 'https://appassets.androidplatform.net/www/assets/ort/' : undefined,
           onProgress: function(p){

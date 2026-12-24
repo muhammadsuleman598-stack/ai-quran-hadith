@@ -1,6 +1,6 @@
 {
- "version": 22,
+ "version": 23,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "2abf8f421d8c7d0f812bb0b9999eb50946f3c1a9d7f2a964cef76a0f886e4af5",
- "note": "Quran Ai v22: Haiya Al Salah audio namaz ke waqt par, har namaz box mein (+) time adjust, country detect + world cities"
+ "sha256": "7abc957dc57a7b5f47049f471616a68c5a9651f87f52c75bc60f468950805a9d",
+ "note": "Quran Ai v23: Tilawat Check fix - Tilawa SDK 3.0 v6 models (purana v3 model 404 tha), download ~42MB"
 }
