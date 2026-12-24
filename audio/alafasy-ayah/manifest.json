@@ -1,0 +1,193 @@
+{
+ "asset": "alafasy-ayah",
+ "source": "everyayah.com/data/Alafasy_128kbps",
+ "credit": "Mishary Rashid Alafasy per-ayah audio via EveryAyah (free distribution for Quran apps; source credited)",
+ "total_files": 6236,
+ "done_files": 36,
+ "done_bytes": 9162879,
+ "parts": 1,
+ "status": "partial",
+ "reassemble": "base64-decode part-*.b64 in order, concat, split by files[].size in order; verify sha256 per file",
+ "files": [
+  {
+   "name": "001001.mp3",
+   "size": 146830,
+   "sha256": "8808f3fc313d9df87b6090ee9efc8c11859da58b0100ad92621c5ee9a93d7280"
+  },
+  {
+   "name": "001002.mp3",
+   "size": 89988,
+   "sha256": "7056ff0c287ee428272e12d16fb8f10b2786487f5d553841a828396750906b6b"
+  },
+  {
+   "name": "001003.mp3",
+   "size": 74523,
+   "sha256": "3bd5bb13dcdf6ab178b6c6cb2810ad2aaac8d4dfb371e553ca78021f56c93abd"
+  },
+  {
+   "name": "001004.mp3",
+   "size": 74941,
+   "sha256": "dca0c09844dd0e9ebf558b25a24352ae8517a9543094d0b1380e962b2bac201a"
+  },
+  {
+   "name": "001005.mp3",
+   "size": 107960,
+   "sha256": "7828eb8f7400b04181d2c08885b9409dbe18037e4e4cfa08153692f25bb252fd"
+  },
+  {
+   "name": "001006.mp3",
+   "size": 89988,
+   "sha256": "44afd93fa73f7fe363c75146a9b28c59a2cbdbf70bfb7ed71d823ed51c5b6327"
+  },
+  {
+   "name": "001007.mp3",
+   "size": 212450,
+   "sha256": "6165fc6954e63686f556a8049c0d5231d6dbe812158da9b63e6d5f7191b1320e"
+  },
+  {
+   "name": "002001.mp3",
+   "size": 123007,
+   "sha256": "34baa62725ec0da5557bc7b1ff7836ef198b3837c8da76859c107947d4c36a6d"
+  },
+  {
+   "name": "002002.mp3",
+   "size": 144322,
+   "sha256": "27516ee2211f63ea6144900783eb0fccc2043b38cb93b3fa636122ee7ba6ae62"
+  },
+  {
+   "name": "002003.mp3",
+   "size": 183193,
+   "sha256": "92a70506970449d06dfb8920d389b30c28704a3ba5233b3463f3013f834e5021"
+  },
+  {
+   "name": "002004.mp3",
+   "size": 253828,
+   "sha256": "49665436d32a6a9cdb9bc357ca57676ae3e6c56a237f4fb35e405cbf270a77d4"
+  },
+  {
+   "name": "002005.mp3",
+   "size": 182357,
+   "sha256": "569b576358b0256c8ed63f47640970d42a0f54e6f5a314ee9f645d08570f1a02"
+  },
+  {
+   "name": "002006.mp3",
+   "size": 202419,
+   "sha256": "296c3e9b128f51bf73299c42a47825dd1f7cd55af1aecf09a59d4eb6a9701d14"
+  },
+  {
+   "name": "002007.mp3",
+   "size": 213704,
+   "sha256": "caebfc5497072e014f51f2a0bef119f47f859217c1591632df6bf7a306802f7e"
+  },
+  {
+   "name": "002008.mp3",
+   "size": 193224,
+   "sha256": "e1ad29fcf497504297b279e9b6e47b325272822a85b63cb3e81f998e45090491"
+  },
+  {
+   "name": "002009.mp3",
+   "size": 202001,
+   "sha256": "abdb6cadeb2dd407be1bdadcd53cceb071be350b9f9aef30e0c375aa47169bf0"
+  },
+  {
+   "name": "002010.mp3",
+   "size": 217883,
+   "sha256": "f1cacbb3d268e9d10d9b74861608378f9c3a5c0d462241b27664913cb5e51a6a"
+  },
+  {
+   "name": "002011.mp3",
+   "size": 171490,
+   "sha256": "7ff741d2a44010a1f5445033d286cd1d7c29ab8899a7f9e3d511177038583996"
+  },
+  {
+   "name": "002012.mp3",
+   "size": 146830,
+   "sha256": "24e48439d2b5d69f7e3b3bcfe221f0d6df007765f42e88e52cb6405e8a714637"
+  },
+  {
+   "name": "002013.mp3",
+   "size": 400114,
+   "sha256": "5f3ec13dd4842c4a39af42909bcaff76c6d60dcd3c66d8d8c0b07b2435f0da8f"
+  },
+  {
+   "name": "002014.mp3",
+   "size": 380887,
+   "sha256": "73f1630f0f843e2623fcf0fb9a7d1ee841187ff71541b5fe68fdd9a0d111c2d3"
+  },
+  {
+   "name": "002015.mp3",
+   "size": 127604,
+   "sha256": "de4eedcbcaad0237606a6ddcb9d212af1da49de96ee869c460615d3ad4e15607"
+  },
+  {
+   "name": "002016.mp3",
+   "size": 201583,
+   "sha256": "20f12fe483007100cf4e0e7260e1e3902f000d7ad1f7ce2a47736dd7e2de32d2"
+  },
+  {
+   "name": "002017.mp3",
+   "size": 348705,
+   "sha256": "984b2fdd1fc2836db68c8fee74c6f0eff416e55a2e618ee69e88c95d441bca7e"
+  },
+  {
+   "name": "002018.mp3",
+   "size": 125514,
+   "sha256": "36e1fa251e4cc4bc04603a1396d0bbee6c6c0b7a6861f28eafedef4dd731dd45"
+  },
+  {
+   "name": "002019.mp3",
+   "size": 408055,
+   "sha256": "1e9baa73e318085be84d84b179b4e81253257ff7deab5a07b8ef33064ded16ae"
+  },
+  {
+   "name": "002020.mp3",
+   "size": 487885,
+   "sha256": "dcda9d6c862d2af852abbf314b683c9753e9d50cf0650a3eee11d24c52c66229"
+  },
+  {
+   "name": "002021.mp3",
+   "size": 216629,
+   "sha256": "271e46c9143ec64b58c917fc17c98b367e9c257172ca69ea72351a9cc5c83279"
+  },
+  {
+   "name": "002022.mp3",
+   "size": 497498,
+   "sha256": "9ed8fa6df9cab92e1783d96449b69b7822071f8edc85c83b90cd9644ebf4c503"
+  },
+  {
+   "name": "002023.mp3",
+   "size": 381723,
+   "sha256": "ee4558673002b3adfb14e602c5e036935de322dbca96e7d83f0e1e9415124541"
+  },
+  {
+   "name": "002024.mp3",
+   "size": 238363,
+   "sha256": "34c2737f2c65af559ea2b140f143a6391a751f7cd788995c36f8b2b13dd66ab6"
+  },
+  {
+   "name": "002025.mp3",
+   "size": 614109,
+   "sha256": "50598fde63c8620b5c438907d82f3704c867ca2ecd0c8967e1a9cabd76e1d658"
+  },
+  {
+   "name": "002026.mp3",
+   "size": 691013,
+   "sha256": "c826842fafa5592f1841c7962a0509f968a52861a86e309028a4934bca9c7f81"
+  },
+  {
+   "name": "002027.mp3",
+   "size": 376290,
+   "sha256": "60a95bb7f85c32acedfc493776883600d498559bb781331ff3e6dc3f7e67e815"
+  },
+  {
+   "name": "002028.mp3",
+   "size": 288100,
+   "sha256": "443c7e992dcbd13d0b7aec3801bd869f99a4412b692c8fbe15c8d92eb8c65331"
+  },
+  {
+   "name": "002029.mp3",
+   "size": 347869,
+   "sha256": "e5e8bb414427bd8502213f54190580eeed5e8c86b12fc4fd98e23064cc033edd"
+  }
+ ]
+}
