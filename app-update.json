@@ -1,6 +1,6 @@
 {
- "version": 23,
+ "version": 24,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "7abc957dc57a7b5f47049f471616a68c5a9651f87f52c75bc60f468950805a9d",
- "note": "Quran Ai v23: Tilawat Check fix - Tilawa SDK 3.0 v6 models (purana v3 model 404 tha), download ~42MB"
+ "sha256": "b78954054f45bddf3a3e39d01f2a05fb606b16f71b04ef7c4d4061fba1285437",
+ "note": "Quran Ai v24: namaz box + icon circle hata diya, sirf + nishan"
 }
