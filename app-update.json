@@ -1,6 +1,6 @@
 {
- "version": 21,
+ "version": 22,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "b8feb5e519b32772240bcec9315beccad57172e8da0aa703578f05b92136168d",
- "note": "Quran Ai auto-update: naya version yahan barhao aur app-index.html nayi wali rakho, app khud update ho jayegi"
+ "sha256": "2abf8f421d8c7d0f812bb0b9999eb50946f3c1a9d7f2a964cef76a0f886e4af5",
+ "note": "Quran Ai v22: Haiya Al Salah audio namaz ke waqt par, har namaz box mein (+) time adjust, country detect + world cities"
 }
