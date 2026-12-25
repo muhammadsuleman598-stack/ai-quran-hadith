@@ -534,6 +534,63 @@ window.AQ_CONTENT_VERSION = 21;
   .mx-fix-btn .spk{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);
     display:flex;align-items:center;justify-content:center;font-size:15px}
   .tc-hafs{font-size:13.5px;line-height:2;color:#a98f57;text-align:center;margin-top:14px}
+  /* Zubani Sunana (Hifz tasmee, Sir Dec 25) — apna sabz/sunehri design.
+     Alfaaz chhupe rehte hain; sahi parha lafz sabz zahir, ghalat laal
+     dashed khane mein, hint sunehra. */
+  [data-type="tasmee"]{--tA:#0d3b26;--tB:#071f14;--tAcc:#69f0ae;--tGlow:rgba(105,240,174,.30)}
+  .tm-card{position:relative;overflow:hidden;border:1.5px solid #c9972f;border-radius:14px;
+    background:radial-gradient(130% 130% at 50% 0%,#14240f 0%,#0c1608 58%,#060d04 100%);
+    box-shadow:inset 0 0 0 3px #081106,inset 0 0 0 4.5px rgba(217,164,65,.9);
+    padding:20px 18px 18px;margin-top:12px;color:#eaf5d8}
+  .tm-title{text-align:center;font-size:27px;line-height:1.9;color:#c8e6a0}
+  .tm-sub{text-align:center;font-size:15px;line-height:2;color:#b9cf96;margin-top:2px}
+  .tm-pick{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .tm-pick label{display:block;font-size:15px;line-height:1.95;color:#aed581;margin-bottom:2px}
+  .tm-pick select{width:100%;min-height:50px;border-radius:12px;border:1.5px solid rgba(174,213,129,.7);
+    background:#101c0a;color:#eaf5d8;font-size:16px;padding:8px 12px;line-height:1.9}
+  .tm-pick select:disabled{opacity:.55}
+  .tm-ayahrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tm-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .tm-badge{border:1.5px solid rgba(217,164,65,.8);border-radius:999px;padding:4px 14px;
+    font-size:15px;font-weight:700;line-height:1.9;background:rgba(0,0,0,.3)}
+  .tm-badge.bad{border-color:#ef5350;color:#ffcdd2}
+  .tm-badge.ok{border-color:#69f0ae;color:#c8f7dc}
+  .tm-text{margin-top:10px;border-top:1px solid rgba(174,213,129,.35);padding-top:8px;min-height:120px}
+  .tm-ayah{font-size:27px;line-height:2.3;direction:rtl;text-align:right;color:#f4fbe8;margin-top:8px}
+  .tm-ayah .mk{color:#eec95f;font-size:20px}
+  .tm-w{border-radius:7px;padding:0 3px;transition:background .25s ease,color .25s ease}
+  .tm-w.hidden{color:transparent;background:rgba(238,201,95,.10);
+    box-shadow:inset 0 -2px 0 rgba(238,201,95,.55);user-select:none}
+  .tm-text.peek .tm-w.hidden{color:rgba(234,245,216,.55)}
+  .tm-w.cur{box-shadow:inset 0 0 0 2px rgba(105,240,174,.9)}
+  .tm-w.sus{box-shadow:inset 0 -3px 0 #fb8c00}
+  .tm-w.ok{color:#a5d6a7;background:rgba(46,125,50,.45)}
+  .tm-w.bad{color:#fff;background:rgba(198,40,40,.5);outline:2px dashed #ef5350;outline-offset:1px}
+  .tm-w.hint{color:#ffe082;background:rgba(201,151,47,.4)}
+  .tm-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .tm-btn{min-height:52px;border-radius:14px;border:1.5px solid rgba(174,213,129,.75);
+    background:rgba(0,0,0,.3);color:#eaf5d8;font-size:16px;font-weight:700;line-height:1.8;padding:8px 6px}
+  .tm-btn:active{transform:scale(.97)}
+  .tm-mic{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;
+    margin-top:12px;border:none;border-radius:999px;padding:12px 18px;
+    background:linear-gradient(140deg,#9ccc65,#558b2f);color:#10240a;
+    font-size:19px;font-weight:800;line-height:1.9}
+  .tm-mic svg{width:26px;height:26px;stroke:#10240a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .tm-mic:active{transform:scale(.98)}
+  .tm-mic:disabled{opacity:.6}
+  .tm-mic.rec{background:linear-gradient(140deg,#e57373,#c62828);color:#fff}
+  .tm-mic.rec svg{stroke:#fff}
+  .tm-note{font-size:14.5px;line-height:2.05;color:#b9cf96;text-align:center;margin-top:12px}
+  .tm-status{font-size:16px;line-height:2.05;color:#c8e6a0;text-align:center;margin-top:12px;min-height:32px}
+  .tm-status.err{color:#ffab91}
+  .tm-prog{margin-top:10px}
+  .tm-prog[hidden]{display:none}
+  .tm-bar{height:12px;border-radius:999px;background:rgba(174,213,129,.22);overflow:hidden}
+  .tm-bar i{display:block;height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#558b2f,#9ccc65);transition:width .25s ease}
+  .tm-prog-txt{font-size:14.5px;line-height:2;color:#b9cf96;text-align:center;margin-top:4px}
+  @media (prefers-reduced-motion: reduce){ .tm-bar i,.tm-w{transition:none} }
+
   @media (prefers-reduced-motion: reduce){ .tc-bar i,.tc-w{transition:none} }
 
   /* RECITATION (full-surah audio, Qari Raad Muhammad Al Kurdi) — rows aur
@@ -3620,9 +3677,22 @@ window.AQ_CONTENT_VERSION = 21;
       </div>
     </div>
 
-    <!-- ===== Quran hifz mode (Sir Dec 21) ===== -->
+    <!-- ===== Quran hifz — 2 boxes (Sir Dec 25): ayat-wise + zubani sunana ===== -->
     <div class="panel" id="panel-hifz" lang="ur" dir="rtl">
-      <button class="backbtn" data-close="panel-hifz">‹ واپس</button>
+      <button class="backbtn" data-close="panel-hifz">‹ <span data-ur="واپس" data-en="Back">واپس</span></button>
+      <div class="rhead mx-head">
+        <div class="rt" data-ur="قرآن حفظ موڈ" data-en="Quran Hifz Mode">قرآن حفظ موڈ</div>
+        <div class="rcount" data-ur="جس طرح پڑھنا چاہیں، وہ طریقہ چنیں۔" data-en="Choose whichever way you like to learn.">جس طرح پڑھنا چاہیں، وہ طریقہ چنیں۔</div>
+      </div>
+      <div class="hgrid moregrid">
+        <button class="htile guide" data-type="hifz" data-open="panel-hifz-ayat"><span class="sheen" aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><b data-ur="آیت وار حفظ" data-en="Ayah-wise Hifz">آیت وار حفظ</b><span class="hsub" data-ur="آیت چھپا کر یاد کریں، ٹیسٹ بھی" data-en="Hide ayahs, memorise and test">آیت چھپا کر یاد کریں، ٹیسٹ بھی</span></button>
+        <button class="htile guide" data-type="tasmee" data-open="panel-hifz-tasmee"><span class="sheen" aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><b data-ur="زبانی سنانا" data-en="Recite from Memory">زبانی سنانا</b><span class="hsub" data-ur="صفحہ چھپا ہوگا، زبانی پڑھیں — صحیح لفظ سبز ہو کر ظاہر ہوگا" data-en="Page stays hidden; recite and correct words appear in green">صفحہ چھپا ہوگا، زبانی پڑھیں — صحیح لفظ سبز ہو کر ظاہر ہوگا</span></button>
+      </div>
+    </div>
+
+    <!-- ===== Quran hifz mode ayat-wise (Sir Dec 21, Dec 25 box 1) ===== -->
+    <div class="panel" id="panel-hifz-ayat" lang="ur" dir="rtl">
+      <button class="backbtn" data-open="panel-hifz">‹ واپس — حفظ موڈ</button>
       <div class="rhead mx-head">
         <div class="rt">قرآن حفظ موڈ</div>
         <div class="rcount">سورت اور آیات چنیں، آیات چھپا کر زبانی یاد کریں، پھر ٹیسٹ دے کر خود کو جانچیں۔</div>
@@ -3659,6 +3729,55 @@ window.AQ_CONTENT_VERSION = 21;
           </div>
           <div class="mx-status" id="hzTestScore"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- ===== Zubani Sunana — hifz tasmee (Sir Dec 25, box 2) =====
+         Apna design/naam/rang; engine maujooda Tilawat Check wala
+         offline model. Alfaaz chhupe, sahi sabz zahir, ghalat laal. -->
+    <div class="panel" id="panel-hifz-tasmee">
+      <button class="backbtn" data-open="panel-hifz">‹ <span data-ur="واپس — حفظ موڈ" data-en="Back — Hifz Mode">واپس — حفظ موڈ</span></button>
+      <div class="tm-card">
+        <div class="tm-title" lang="ur" dir="rtl" data-ur="زبانی سنانا" data-en="Recite from Memory">زبانی سنانا</div>
+        <div class="tm-sub" lang="ur" dir="rtl" data-ur="سورت اور آیات چنیں۔ الفاظ چھپے رہیں گے — زبانی پڑھیں، صحیح لفظ سبز ہو کر ظاہر ہوگا اور غلطی والا لفظ لال خانے میں آئے گا۔" data-en="Choose a surah and ayahs. Words stay hidden — recite from memory; correct words appear in green and mistakes are marked in red.">سورت اور آیات چنیں۔ الفاظ چھپے رہیں گے — زبانی پڑھیں، صحیح لفظ سبز ہو کر ظاہر ہوگا اور غلطی والا لفظ لال خانے میں آئے گا۔</div>
+        <div class="tm-pick">
+          <div>
+            <label for="tmSurah" lang="ur" dir="rtl" data-ur="سورت چنیں" data-en="Choose surah">سورت چنیں</label>
+            <select id="tmSurah" aria-label="سورت چنیں"></select>
+          </div>
+          <div class="tm-ayahrow">
+            <div>
+              <label for="tmFrom" lang="ur" dir="rtl" data-ur="آیت سے" data-en="From ayah">آیت سے</label>
+              <select id="tmFrom" aria-label="آیت سے"></select>
+            </div>
+            <div>
+              <label for="tmTo" lang="ur" dir="rtl" data-ur="آیت تک" data-en="To ayah">آیت تک</label>
+              <select id="tmTo" aria-label="آیت تک"></select>
+            </div>
+          </div>
+        </div>
+        <div class="tm-badges">
+          <span class="tm-badge ok" id="tmOkBadge" lang="ur" dir="rtl">صحیح: 0</span>
+          <span class="tm-badge bad" id="tmBadBadge" lang="ur" dir="rtl">غلطیاں: 0</span>
+          <span class="tm-badge" id="tmHintBadge" lang="ur" dir="rtl">اشارے: 0</span>
+        </div>
+        <div class="tm-text" id="tmText" lang="ar" dir="rtl"></div>
+        <div class="tm-btns">
+          <button class="tm-btn" id="tmPeek" type="button" lang="ur" dir="rtl" data-ur="دکھاؤ" data-en="Show">دکھاؤ</button>
+          <button class="tm-btn" id="tmNext" type="button" lang="ur" dir="rtl" data-ur="اگلا لفظ" data-en="Next word">اگلا لفظ</button>
+          <button class="tm-btn" id="tmPlay" type="button" lang="ur" dir="rtl" data-ur="قاری سنیں" data-en="Listen">قاری سنیں</button>
+        </div>
+        <button class="tm-mic" id="tmMic" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+          <span id="tmMicLabel" lang="ur" dir="rtl">سنانا شروع کریں</span>
+        </button>
+        <div class="tm-note" lang="ur" dir="rtl" data-ur="پہلی دفعہ تقریباً 42MB ڈاؤن لوڈ ہوگا، اس کے بعد آف لائن چلے گا۔ آواز موبائل پر ہی جانچی جاتی ہے، کہیں نہیں جاتی۔" data-en="First time downloads about 42MB, then it works offline. Your voice is checked on the phone only.">پہلی دفعہ تقریباً 42MB ڈاؤن لوڈ ہوگا، اس کے بعد آف لائن چلے گا۔ آواز موبائل پر ہی جانچی جاتی ہے، کہیں نہیں جاتی۔</div>
+        <div class="tm-prog" id="tmProg" hidden>
+          <div class="tm-bar"><i id="tmBarFill"></i></div>
+          <div class="tm-prog-txt" id="tmProgTxt" lang="ur" dir="rtl"></div>
+        </div>
+        <div class="tm-status" id="tmStatus" lang="ur" dir="rtl" role="status" aria-live="polite"></div>
+        <div class="tm-note" lang="ur" dir="rtl" data-ur="حفص روایت کے لیے ہے — مشق میں مدد ہے، استاد کا بدل نہیں" data-en="For Hafs recitation — a practice aid, not a replacement for a teacher">حفص روایت کے لیے ہے — مشق میں مدد ہے، استاد کا بدل نہیں</div>
       </div>
     </div>
 
@@ -8309,7 +8428,7 @@ window.AQ_CONTENT_VERSION = 21;
      - Duas: Arabic + Urdu + English teeno labelled dikhte hain, is liye
        dono zubanon mein koi chhupao nahi hota. */
   function updateLangUI(){
-    document.querySelectorAll('.moregrid [data-ur]').forEach(function(el){
+    document.querySelectorAll('.moregrid [data-ur], #panel-hifz [data-ur], #panel-hifz-tasmee [data-ur]').forEach(function(el){
       el.textContent = appLang === 'ur' ? el.getAttribute('data-ur') : el.getAttribute('data-en');
       if(appLang === 'ur'){ el.setAttribute('lang','ur'); el.setAttribute('dir','rtl'); }
       else { el.removeAttribute('lang'); el.removeAttribute('dir'); }
@@ -12910,6 +13029,317 @@ window.AQ_CONTENT_VERSION = 21;
     hzRender();
   }
 
+
+  /* ---------- 3b) Zubani Sunana — hifz tasmee (Sir Dec 25) ----------
+     Apna naam/design; engine maujooda Tilawat Check wala offline
+     model (tcTilawa/tcLoadSdk share). Alfaaz chhupe rehte hain,
+     position event par peeche ke sahi alfaaz sabz zahir, checker
+     confirmed ghalti laal dashed. Hint/Qari/Peek sirf tap par. */
+  var tmBuilt = false, tmState = 'idle'; /* idle|loading|listening|stopping */
+  var tmSession = null, tmMicObj = null, tmPrepared = null;
+  var tmSel = { surah: 112, from: 1, to: 4 };
+  var tmMistakes = {}, tmVibrated = {}, tmHints = 0, tmPtr = 0, tmTotal = 0;
+  var tmIdx = {}; /* "surah:ayah:word" -> sequential index */
+  function tmEl(id){ return document.getElementById(id); }
+  function tmUr(){ return (typeof appLang === 'undefined' || appLang !== 'en'); }
+  function tmStatus(msg, isErr){
+    var el = tmEl('tmStatus'); if(!el) return;
+    el.textContent = msg || ''; el.classList.toggle('err', !!isErr);
+  }
+  function tmBadges(){
+    var ok = document.querySelectorAll('#tmText .tm-w.ok').length;
+    var bad = Object.keys(tmMistakes).length;
+    tmEl('tmOkBadge').textContent = tmUr() ? ('صحیح: ' + ok + ' / ' + tmTotal) : ('Correct: ' + ok + ' / ' + tmTotal);
+    tmEl('tmBadBadge').textContent = tmUr() ? ('غلطیاں: ' + bad) : ('Mistakes: ' + bad);
+    tmEl('tmHintBadge').textContent = tmUr() ? ('اشارے: ' + tmHints) : ('Hints: ' + tmHints);
+  }
+  function tmFillAyahs(keepFrom, keepTo){
+    var count = ayahCount(tmSel.surah), html = '', i;
+    for(i = 1; i <= count; i++) html += '<option value="' + i + '">' + i + '</option>';
+    tmEl('tmFrom').innerHTML = html; tmEl('tmTo').innerHTML = html;
+    tmSel.from = Math.min(Math.max(1, keepFrom || 1), count);
+    tmSel.to = Math.min(Math.max(tmSel.from, keepTo || count), count);
+    if(tmSel.surah === 112 && !keepTo) tmSel.to = 4;
+    tmEl('tmFrom').value = String(tmSel.from);
+    tmEl('tmTo').value = String(tmSel.to);
+  }
+  function tmRender(){
+    var box = tmEl('tmText');
+    tmMistakes = {}; tmVibrated = {}; tmHints = 0; tmPtr = 0; tmIdx = {};
+    box.classList.remove('peek');
+    var peek = tmEl('tmPeek');
+    if(peek) peek.textContent = tmUr() ? 'دکھاؤ' : 'Show';
+    if(typeof QURAN_AR === 'undefined' || !QURAN_AR[tmSel.surah - 1]){
+      box.innerHTML = '<div class="tm-ayah" lang="ur" style="font-size:17px;text-align:center">'
+        + (tmUr() ? 'آیات لوڈ ہو رہی ہیں…' : 'Loading ayahs…') + '</div>';
+      tmTotal = 0; tmBadges();
+      loadArabicData(function(ok){
+        if(ok) tmRender();
+        else box.innerHTML = '<div class="tm-ayah" lang="ur" style="font-size:17px;text-align:center">'
+          + (tmUr() ? 'آیات لوڈ نہیں ہو سکیں — انٹرنیٹ چیک کر کے دوبارہ کھولیں۔'
+                    : 'Ayahs could not load — check internet and reopen.') + '</div>';
+      });
+      return;
+    }
+    var html = '', idx = 0;
+    for(var a = tmSel.from; a <= tmSel.to; a++){
+      var words = tcWords(QURAN_AR[tmSel.surah - 1][a - 1] || '');
+      html += '<div class="tm-ayah" lang="ar">';
+      words.forEach(function(w, i){
+        tmIdx[tmSel.surah + ':' + a + ':' + (i + 1)] = idx;
+        html += '<span class="tm-w hidden" id="tmw-' + tmSel.surah + '-' + a + '-' + (i + 1)
+          + '" data-tmidx="' + idx + '" data-tmayah="' + a + '">' + esc(w) + '</span> ';
+        idx++;
+      });
+      html += '<span class="mk">﴿' + arabicIndic(a) + '﴾</span></div>';
+    }
+    tmTotal = idx;
+    box.innerHTML = html;
+    tmBadges();
+  }
+  function tmWordEl(ref){
+    if(!ref) return null;
+    var el = tmEl('tmw-' + ref.surah + '-' + ref.ayah + '-' + ref.word);
+    if(el) return el;
+    var ayahWords = document.querySelectorAll('#tmText .tm-w[id^="tmw-' + ref.surah + '-' + ref.ayah + '-"]');
+    return ayahWords.length ? ayahWords[ayahWords.length - 1] : null;
+  }
+  function tmRevealUpTo(idx, inclusive){
+    var limit = inclusive ? idx : idx - 1;
+    document.querySelectorAll('#tmText .tm-w.hidden').forEach(function(el){
+      var i = +el.getAttribute('data-tmidx');
+      if(i <= limit){
+        el.classList.remove('hidden', 'sus', 'cur');
+        if(!el.classList.contains('bad') && !el.classList.contains('hint')) el.classList.add('ok');
+      }
+    });
+    if(limit + 1 > tmPtr) tmPtr = limit + 1;
+    tmBadges();
+  }
+  function tmOnEvent(e){
+    if(!e) return;
+    if(e.type === 'position'){
+      var observed = e.observed && e.observed[0] && e.observed[0].word;
+      var ref = observed || e.expected;
+      var el = tmWordEl(ref);
+      if(el){
+        var idx = +el.getAttribute('data-tmidx');
+        tmRevealUpTo(idx, !!observed);
+        document.querySelectorAll('#tmText .tm-w.cur').forEach(function(x){ x.classList.remove('cur'); });
+        var next = document.querySelector('#tmText .tm-w.hidden');
+        if(next){
+          next.classList.add('cur');
+          if(next.scrollIntoView) next.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+      return;
+    }
+    if(e.type === 'checker'){
+      var wEl = tmWordEl(e.location);
+      if(e.state === 'suspected'){
+        if(wEl && wEl.classList.contains('hidden')) wEl.classList.add('sus');
+      } else if(e.state === 'confirmed'){
+        if(wEl){
+          wEl.classList.remove('hidden', 'sus', 'cur', 'ok');
+          wEl.classList.add('bad');
+          var i2 = +wEl.getAttribute('data-tmidx');
+          if(i2 + 1 > tmPtr) tmPtr = i2 + 1;
+        }
+        if(!tmMistakes[e.id]) tmMistakes[e.id] = e;
+        if(!tmVibrated[e.id]){
+          tmVibrated[e.id] = true;
+          if(navigator.vibrate) navigator.vibrate(200);
+        }
+        tmBadges();
+      } else if(e.state === 'resolved' || e.state === 'uncertain'){
+        if(wEl) wEl.classList.remove('sus');
+        if(tmMistakes[e.id]){
+          delete tmMistakes[e.id];
+          if(wEl){ wEl.classList.remove('bad'); wEl.classList.add('ok'); }
+          tmBadges();
+        }
+      }
+    }
+  }
+  function tmMicUI(){
+    var btn = tmEl('tmMic'), label = tmEl('tmMicLabel');
+    if(!btn) return;
+    btn.classList.toggle('rec', tmState === 'listening');
+    btn.disabled = (tmState === 'loading' || tmState === 'stopping');
+    label.textContent = tmState === 'listening' ? (tmUr() ? 'روکیں' : 'Stop')
+      : tmState === 'loading' ? (tmUr() ? 'تیار ہو رہا ہے…' : 'Preparing…')
+      : tmState === 'stopping' ? (tmUr() ? 'رک رہا ہے…' : 'Stopping…')
+      : (tmUr() ? 'سنانا شروع کریں' : 'Start reciting');
+  }
+  function tmSetPickers(on){
+    tmEl('tmSurah').disabled = !on;
+    tmEl('tmFrom').disabled = !on;
+    tmEl('tmTo').disabled = !on;
+  }
+  function tmProgress(p){
+    var wrap = tmEl('tmProg'); if(!wrap) return;
+    wrap.hidden = false;
+    var stage = p.stage === 'model' ? (tmUr() ? 'ماڈل ڈاؤن لوڈ ہو رہا ہے' : 'Downloading model')
+      : p.stage === 'reference' ? (tmUr() ? 'قرآن کا حوالہ ڈاؤن لوڈ ہو رہا ہے' : 'Downloading Quran reference')
+      : (tmUr() ? 'تیار کیا جا رہا ہے' : 'Preparing');
+    var pct = Math.round((p.fraction || 0) * 100);
+    tmEl('tmBarFill').style.width = pct + '%';
+    var mb = p.total > 1048576
+      ? ' (' + (p.loaded / 1048576).toFixed(1) + ' / ' + (p.total / 1048576).toFixed(1) + ' MB)' : '';
+    tmEl('tmProgTxt').textContent = p.fromCache
+      ? (tmUr() ? 'محفوظ شدہ فائل سے لوڈ ہو رہا ہے…' : 'Loading from saved file…')
+      : stage + ' — ' + pct + '%' + mb;
+  }
+  function tmFail(msg){
+    tmState = 'idle'; tmSetPickers(true); tmMicUI();
+    tmEl('tmProg').hidden = true;
+    tmStatus(msg, true);
+    if(tmPrepared){ try{ tmPrepared.release(); }catch(e){} tmPrepared = null; }
+  }
+  function tmStart(){
+    if(typeof tcState !== 'undefined' && tcState === 'listening'){
+      tmStatus(tmUr() ? 'پہلے تلاوت چیک روکیں، پھر یہاں سنائیں۔'
+                      : 'Stop Tilawat Check first, then recite here.', true);
+      return;
+    }
+    tmState = 'loading'; tmSetPickers(false); tmMicUI();
+    tmRender();
+    tmStatus(tmUr() ? 'تیار ہو رہا ہے… پہلی دفعہ ڈاؤن لوڈ میں وقت لگ سکتا ہے۔'
+                    : 'Preparing… first download may take a while.');
+    tcLoadSdk().then(function(SDK){
+      if(!tcTilawa){
+        return SDK.createTilawa({
+          telemetry: false,
+          assetBase: TC_MIRROR,
+          wasmPaths: location.hostname === 'appassets.androidplatform.net'
+            ? 'https://appassets.androidplatform.net/www/assets/ort/' : undefined,
+          onProgress: tmProgress
+        }).then(function(t){ tcTilawa = t; return SDK; });
+      }
+      return SDK;
+    }).then(function(){
+      tmEl('tmProg').hidden = true;
+      tmSession = tcTilawa.startMemorization(
+        { surah: tmSel.surah, fromAyah: tmSel.from, toAyah: tmSel.to },
+        { pronunciation: true }
+      );
+      tmSession.subscribe(tmOnEvent);
+      var opts = { onError: function(){} };
+      if(tmPrepared) opts.prepared = tmPrepared;
+      tmPrepared = null;
+      return tcTilawa.listen(tmSession, opts);
+    }).then(function(mic){
+      tmMicObj = mic; tmState = 'listening'; tmMicUI();
+      tmStatus(tmUr() ? 'سن رہا ہوں — زبانی پڑھیں، صحیح لفظ سبز ہو کر ظاہر ہوگا۔'
+                      : 'Listening — recite from memory; correct words will appear in green.');
+    }).catch(function(e){
+      if(e && (e.name === 'MicrophoneError' || e.reason)){
+        var reason = e.reason;
+        tmFail(reason === 'denied'
+          ? (tmUr() ? 'مائیک کی اجازت نہیں ملی — سیٹنگ میں مائیک آن کریں، پھر دوبارہ کوشش کریں۔'
+                    : 'Microphone permission denied — allow the mic in settings, then try again.')
+          : reason === 'insecure-context'
+          ? (tmUr() ? 'مائیک صرف محفوظ (https) صفحے پر چلتا ہے۔'
+                    : 'Microphone works only on a secure (https) page.')
+          : (tmUr() ? 'مائیک نہیں مل سکا — مائیک آن کر کے دوبارہ کوشش کریں۔'
+                    : 'Microphone not found — turn it on and try again.'));
+        return;
+      }
+      tmFail(tmUr() ? 'ڈاؤن لوڈ/تیاری میں مسئلہ آیا — انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔ باقی ایپ ویسے ہی چلتی رہے گی۔'
+                    : 'Download/preparation problem — check internet and try again. The rest of the app keeps working.');
+    });
+  }
+  function tmStop(){
+    if(tmState !== 'listening' || !tmMicObj) return;
+    tmState = 'stopping'; tmMicUI();
+    tmStatus(tmUr() ? 'رک رہا ہے…' : 'Stopping…');
+    var mic = tmMicObj; tmMicObj = null;
+    function done(){
+      tmState = 'idle'; tmSetPickers(true); tmMicUI();
+      document.querySelectorAll('#tmText .tm-w.sus, #tmText .tm-w.cur').forEach(function(el){
+        el.classList.remove('sus', 'cur');
+      });
+      tmBadges();
+      var bad = Object.keys(tmMistakes).length;
+      var ok = document.querySelectorAll('#tmText .tm-w.ok').length;
+      tmStatus(tmUr()
+        ? ('سنانا مکمل — صحیح ' + ok + ' / ' + tmTotal + '، غلطیاں ' + bad + '، اشارے ' + tmHints + '۔ صحیح تلفظ سننے کے لیے «قاری سنیں» دبائیں۔')
+        : ('Done — correct ' + ok + ' / ' + tmTotal + ', mistakes ' + bad + ', hints ' + tmHints + '. Tap Listen for the correct recitation.'));
+    }
+    mic.stop().then(done).catch(done);
+  }
+  function tmMicTap(){
+    if(tmState === 'listening'){ tmStop(); return; }
+    if(tmState !== 'idle') return;
+    if(window.TilawaSDK && window.TilawaSDK.prepareMicrophone){
+      try{ tmPrepared = window.TilawaSDK.prepareMicrophone(); }
+      catch(e){ tmFail(tmUr() ? 'مائیک نہیں مل سکا — مائیک آن کر کے دوبارہ کوشش کریں۔'
+                               : 'Microphone not found — turn it on and try again.'); return; }
+    }
+    tmStart();
+  }
+  function tmOpen(){
+    if(!tmBuilt){
+      tmBuilt = true;
+      tmEl('tmSurah').innerHTML = SURAHS.map(function(sx){
+        return '<option value="' + sx[0] + '">' + sx[0] + '. ' + esc(sx[1]) + ' — ' + esc(sx[4]) + ' (' + sx[3] + ' آیات)</option>';
+      }).join('');
+      tmEl('tmSurah').value = String(tmSel.surah);
+      tmFillAyahs(1, 4);
+      tmEl('tmSurah').addEventListener('change', function(){
+        tmSel.surah = +this.value; tmFillAyahs(1, null); tmRender();
+      });
+      tmEl('tmFrom').addEventListener('change', function(){
+        tmSel.from = +this.value;
+        if(tmSel.to < tmSel.from){ tmSel.to = tmSel.from; tmEl('tmTo').value = String(tmSel.to); }
+        tmRender();
+      });
+      tmEl('tmTo').addEventListener('change', function(){
+        tmSel.to = +this.value;
+        if(tmSel.from > tmSel.to){ tmSel.from = tmSel.to; tmEl('tmFrom').value = String(tmSel.from); }
+        tmRender();
+      });
+      tmEl('tmMic').addEventListener('click', tmMicTap);
+      tmEl('tmPeek').addEventListener('click', function(){
+        var box = tmEl('tmText'), on = box.classList.toggle('peek');
+        this.textContent = on ? (tmUr() ? 'چھپاؤ' : 'Hide') : (tmUr() ? 'دکھاؤ' : 'Show');
+      });
+      tmEl('tmNext').addEventListener('click', function(){
+        var next = document.querySelector('#tmText .tm-w.hidden');
+        if(!next){
+          tmStatus(tmUr() ? 'سارے الفاظ ظاہر ہو چکے ہیں۔' : 'All words are revealed.');
+          return;
+        }
+        next.classList.remove('hidden', 'sus', 'cur');
+        next.classList.add('hint');
+        tmHints++;
+        var i = +next.getAttribute('data-tmidx');
+        if(i + 1 > tmPtr) tmPtr = i + 1;
+        tmBadges();
+      });
+      tmEl('tmPlay').addEventListener('click', function(){
+        if(tmState === 'listening'){
+          toast(tmUr() ? 'پہلے سنانا روکیں، پھر قاری سنیں۔' : 'Stop reciting first, then listen.');
+          return;
+        }
+        var next = document.querySelector('#tmText .tm-w.hidden');
+        var ayah = next ? +next.getAttribute('data-tmayah') : tmSel.from;
+        stopAudio();
+        correctionPlay = true;
+        playAyah(tmSel.surah, ayah, null);
+        correctionPlay = true;
+      });
+      document.addEventListener('click', function(e){
+        if(tmState === 'listening' && e.target.closest && e.target.closest('.backbtn,.tab,[data-close]')) tmStop();
+      });
+      window.addEventListener('pagehide', function(){
+        if(tmState === 'listening') tmStop();
+      });
+    }
+    tmMicUI();
+    if(tmState === 'idle') tmRender();
+  }
+
   /* ---------- 4) Sadqa / Zakat calculator ---------- */
   function zkNum(id){ var v = parseFloat(mxEl(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function zkFmt(n){ return 'Rs ' + Math.round(n).toLocaleString('en-PK'); }
@@ -13091,7 +13521,8 @@ window.AQ_CONTENT_VERSION = 21;
       var id = el.getAttribute('data-open');
       if(id === 'panel-namazcheck') ncOpen();
       else if(id === 'panel-kidsnamaz') knOpen();
-      else if(id === 'panel-hifz') hzOpen();
+      else if(id === 'panel-hifz-ayat') hzOpen();
+      else if(id === 'panel-hifz-tasmee') tmOpen();
       else if(id === 'panel-zakat') zkOpen();
       else if(id === 'panel-janazadua') jdOpen();
       else if(id === 'panel-masjid') mjOpen();
@@ -13269,11 +13700,11 @@ window.AQ_CONTENT_VERSION = 21;
   function msApplyAll(){
     msEnsureBar('panel-namazcheck', true);
     msEnsureBar('panel-kidsnamaz', true);
-    msEnsureBar('panel-hifz', false);
+    msEnsureBar('panel-hifz-ayat', false);
     msApplyNamazCheck();
     msApplyKids();
     /* Hifz: Quran ka matn sab maslak ke liye aik hai */
-    var hzPanel = mxEl('panel-hifz');
+    var hzPanel = mxEl('panel-hifz-ayat');
     if(hzPanel && msCurrent){
       var note = hzPanel.querySelector('.ms-info');
       if(!note){
@@ -13293,7 +13724,7 @@ window.AQ_CONTENT_VERSION = 21;
     var el = e.target.closest && e.target.closest('[data-open]');
     if(!el || el.classList.contains('backbtn')) return;
     var id = el.getAttribute('data-open');
-    if(id === 'panel-namazcheck' || id === 'panel-kidsnamaz' || id === 'panel-hifz'){
+    if(id === 'panel-namazcheck' || id === 'panel-kidsnamaz' || id === 'panel-hifz-ayat'){
       msApplyAll();
       if(!msCurrent) setTimeout(msShowPicker, 350);
     }
