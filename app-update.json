@@ -1,6 +1,6 @@
 {
- "version": 29,
+ "version": 30,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "431f8c3a0d87fdd67e29c61e0a30cbae54d6b4459dcc13403841af1534c9c00d",
- "note": "Quran Ai v29: Namaz guide wazih animated human tasveerein har step, 5 namazein tap par saari rakaat (sunnat/farz/nafal/witr), sajda male/female tafseel hawala ke saath"
+ "sha256": "1bf364aa06dacd9fec57c27be26275558c95aa930ad83711da3317d1e6b7765b",
+ "note": "Quran Ai v30: Namaz guide pori namaz ke har step par mard/aurat position ka farq (takbeer, qiyam, ruku, qawmah, sajda, jalsa, tashahhud, salam) Hanafi fiqh hawala ke saath, neeche pori namaz summary card"
 }
