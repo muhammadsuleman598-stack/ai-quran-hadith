@@ -1,6 +1,6 @@
 {
- "version": 36,
+ "version": 37,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "66766ac71048c9e93dc79106313fded5525e42c49956f2e3e6745f2d7d773d6b",
- "note": "Quran Ai v36: Allah ka naam hamesha shad+khari zabar (runtime fix, Naskh span) + status WhatsApp navigation tap/swipe/hold/progress/auto-next (Sir Dec 25)"
+ "sha256": "744bd2d4be806cb4e8781216f6575a45924980ecbf5026913cc71afed7c781d3",
+ "note": "Quran Ai v37: status cards attractive full-screen qudrati manzar backgrounds, bara safed Urdu text, hawala neeche, chhota Quran Ai naam; har type alag manzar roz rotate (Sir Dec 25)"
 }
