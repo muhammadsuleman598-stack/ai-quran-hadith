@@ -528,16 +528,6 @@ window.AQ_CONTENT_VERSION = 21;
   .tc-w.cur{background:rgba(164,209,101,.38);box-shadow:inset 0 0 0 1.5px rgba(164,209,101,.85)}
   .tc-w.sus{box-shadow:inset 0 -3px 0 #fb8c00}
   .tc-w.bad{background:rgba(198,40,40,.55);box-shadow:inset 0 -3px 0 #ef5350;color:#fff}
-  .tc-mist{margin-top:16px;border-top:1px solid rgba(217,164,65,.35);padding-top:10px}
-  .tc-mist[hidden]{display:none}
-  .tc-mist h3{margin:0;font-size:19px;line-height:1.95;color:#f6e2a0;text-align:right}
-  .tc-mist ul{margin:6px 0 0;padding:0 20px 0 0;font-size:16px;line-height:2.05;color:#ffe0b2;text-align:right}
-  .tc-mist .ok{font-size:16.5px;line-height:2.05;color:#c5e1a5;text-align:right;margin-top:6px}
-  .tc-fix-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;
-    background:linear-gradient(160deg,#558B2F,#33691E);color:#fff;border:none;border-radius:16px;
-    padding:12px 16px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:right}
-  .tc-fix-btn .spk{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);
-    display:flex;align-items:center;justify-content:center;font-size:16px}
   .mx-fix-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;
     background:linear-gradient(160deg,#558B2F,#33691E);color:#fff;border:none;border-radius:16px;
     padding:12px 16px;font-family:inherit;font-size:16.5px;font-weight:700;cursor:pointer;text-align:right}
@@ -3176,10 +3166,6 @@ window.AQ_CONTENT_VERSION = 21;
         </div>
         <div class="tc-status" id="tcStatus" lang="ur" dir="rtl" role="status" aria-live="polite"></div>
         <button class="tc-retry" id="tcRetry" type="button" lang="ur" dir="rtl" hidden>دوبارہ کوشش کریں</button>
-        <div class="tc-mist" id="tcMist" hidden>
-          <h3 lang="ur" dir="rtl">غلطی کی اصلاح — آڈیو میں سنیں</h3>
-          <div id="tcMistBody"></div>
-        </div>
         <div id="tcFixFloat" hidden></div>
         <div class="tc-hafs" lang="ur" dir="rtl">حفص روایت کے لیے ہے — مشق میں مدد ہے، استاد کا بدل نہیں</div>
       </div>
@@ -11603,8 +11589,6 @@ window.AQ_CONTENT_VERSION = 21;
   }
   function tcResetMarks(){
     tcMistakes = {}; tcVibrated = {};
-    tcEl('tcMist').hidden = true;
-    tcEl('tcMistBody').innerHTML = '';
     var ff = tcEl('tcFixFloat'); if(ff){ ff.hidden = true; ff.innerHTML = ''; }
     tcRenderText();
   }
@@ -11704,12 +11688,6 @@ window.AQ_CONTENT_VERSION = 21;
         var parts = b.getAttribute('data-tcfix').split(':');
         tcPlayCorrection(+parts[0], +parts[1]);
       });
-      tcEl('tcMistBody').addEventListener('click', function(e){
-        var b = e.target.closest('[data-tcfix]');
-        if(!b) return;
-        var parts = b.getAttribute('data-tcfix').split(':');
-        tcPlayCorrection(+parts[0], +parts[1]);
-      });
       tcEl('tcRetry').addEventListener('click', function(){
         tcEl('tcRetry').hidden = true;
         tcMicTap();
@@ -11754,30 +11732,23 @@ window.AQ_CONTENT_VERSION = 21;
     return ayahWords.length ? ayahWords[ayahWords.length - 1] : null;
   }
   function tcRenderMistakes(final){
+    /* Sir Dec 25: panel ke andar wali bari green list/heading REMOVE —
+       sirf floating chhota green pill, tap par hi audio chalegi. */
     var list = Object.keys(tcMistakes).map(function(k){ return tcMistakes[k]; });
     list.sort(function(x, y){ return (x.location.ayah - y.location.ayah) || (x.location.word - y.location.word); });
-    var box = tcEl('tcMist'), body = tcEl('tcMistBody'), ff = tcEl('tcFixFloat');
-    if(!list.length){
-      if(ff){ ff.hidden = true; ff.innerHTML = ''; }
-      if(final){
-        box.hidden = false;
-        body.innerHTML = '<div class="ok" lang="ur" dir="rtl">ماشاءاللّٰہ! کوئی پکی غلطی نہیں ملی۔</div>';
-      } else box.hidden = true;
-      return;
-    }
-    box.hidden = false;
-    var seenAyah = {}, btns = '', floatBtns = '';
+    var ff = tcEl('tcFixFloat');
+    if(!ff) return;
+    if(!list.length){ ff.hidden = true; ff.innerHTML = ''; return; }
+    var seenAyah = {}, floatBtns = '';
     list.forEach(function(m){
       var key = m.location.surah + ':' + m.location.ayah;
       if(seenAyah[key]) return;
       seenAyah[key] = true;
-      btns += tcFixBtnHtml(m.location.surah, m.location.ayah, 'tc-fix-btn');
       floatBtns += tcFixBtnHtml(m.location.surah, m.location.ayah, 'tc-fix-float-btn');
     });
-    body.innerHTML = btns;
     /* Floating green button sirf rukne ke baad (mic chalte hue nahi),
        aur sirf tap par audio chalegi — autoplay nahi (Sir Dec 25). */
-    if(ff){ ff.innerHTML = floatBtns; ff.hidden = (tcState === 'listening'); }
+    ff.innerHTML = floatBtns; ff.hidden = (tcState === 'listening');
   }
   function tcOnEvent(e){
     if(!e) return;
@@ -11977,7 +11948,7 @@ window.AQ_CONTENT_VERSION = 21;
       tcSetPickersEnabled(true);
       tcMicUI();
       tcRenderMistakes(true);
-      tcStatus('تلاوت رک گئی — صحیح تلفظ نیچے آڈیو بٹن سے سنیں۔', true);
+      tcStatus('تلاوت رک گئی — صحیح تلفظ سننے کے لیے سبز بٹن دبائیں۔', true);
     });
   }
   /* Panel se bahar jao (back/tab) to mic band — awaz chalu na reh jaye */

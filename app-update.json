@@ -1,6 +1,6 @@
 {
- "version": 26,
+ "version": 27,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "c83be3971bc9558039f3b7176fb06e9526d6be56ef4f139bb537689b02594c27",
- "note": "Quran Ai v26: Tilawat start/stop floating draggable button (sirf Tilawat Check panel mein), islaah audio autoplay band — green floating button tap par chalegi"
+ "sha256": "88345b7e5e0700a22f639ec3b2fae8e938e3eee0a7df480f80e78edc78819317",
+ "note": "Quran Ai v27: Tilawat Check panel ke andar wali bari green islaah list/heading remove — sirf floating green pill, tap par audio"
 }
