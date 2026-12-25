@@ -1,6 +1,6 @@
 {
- "version": 28,
+ "version": 29,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "9ff4eb73ed6489e9c1d10c6b7264212002e9da6d1160f4db077e60561f5d7341",
- "note": "Quran Ai v28: Haiya Al Salah band app mein bhi (native exact alarm, APK v18), floating stop button, sunrise par audio nahi, daily status notifications Ayat 7AM phir har ghante"
+ "sha256": "431f8c3a0d87fdd67e29c61e0a30cbae54d6b4459dcc13403841af1534c9c00d",
+ "note": "Quran Ai v29: Namaz guide wazih animated human tasveerein har step, 5 namazein tap par saari rakaat (sunnat/farz/nafal/witr), sajda male/female tafseel hawala ke saath"
 }

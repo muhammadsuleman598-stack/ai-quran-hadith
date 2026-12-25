@@ -2031,6 +2031,20 @@ window.AQ_CONTENT_VERSION = 21;
   .mx-rakah div{border:1.5px solid var(--line);border-radius:12px;padding:8px 2px;background:#fff}
   .mx-rakah b{display:block;font-size:21px;color:var(--green-dark)}
   .mx-rakah span{font-size:14px;line-height:1.9}
+  .mx-rakah button{border:1.5px solid var(--line);border-radius:12px;padding:8px 2px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+  .mx-rakah button.on{background:var(--green);border-color:var(--green-mid);color:#143300}
+  .mx-rakah button.on b{color:#143300}
+  .kn-detail{margin-top:12px;border:1.5px solid var(--green);border-radius:14px;padding:12px 14px;background:#f1f8e4;text-align:right}
+  .kn-detail h4{margin:0 0 6px;font-size:19px;line-height:1.95;color:var(--green-dark)}
+  .kn-row{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-top:1px dashed var(--line);font-size:16px;line-height:2}
+  .kn-row b{color:var(--green-dark);white-space:nowrap}
+  .kn-total{font-size:18px;font-weight:800;color:var(--green-dark);margin-top:8px;line-height:2}
+  .kn-sajda{font-size:16px;line-height:2.15;color:var(--ink)}
+  .kn-sajda h4{margin:12px 0 4px;font-size:17.5px;color:var(--green-dark);line-height:1.95}
+  .kn-sajda ul{margin:4px 0;padding:0 20px 0 0}
+  .kn-fig{transform-origin:160px 200px;animation:knBob 2.6s ease-in-out infinite}
+  @keyframes knBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+  @media (prefers-reduced-motion:reduce){.kn-fig{animation:none}}
   .mx-ayah{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:#fff;width:100%;text-align:right}
   .mx-ayah .num{display:inline-block;background:var(--green);color:#143300;border-radius:999px;
     padding:0 12px;font-size:13px;font-weight:800;line-height:1.9}
@@ -2058,7 +2072,7 @@ window.AQ_CONTENT_VERSION = 21;
   .mx-masjid a{flex:0 0 auto;display:flex;align-items:center;min-height:48px;border-radius:999px;
     padding:6px 16px;background:var(--green);color:#143300;text-decoration:none;font-weight:800;font-size:15px;line-height:1.9}
   @media (prefers-color-scheme: dark){
-    .mx-card,.mx-dua,.mx-masjid,.mx-ayah,.mx-rakah div,.mx-steps button,.mx-seg button{background:#232b1c;border-color:#3a4a2c}
+    .mx-card,.mx-dua,.mx-masjid,.mx-ayah,.mx-rakah div,.mx-rakah button,.kn-detail,.mx-steps button,.mx-seg button{background:#232b1c;border-color:#3a4a2c}
     .mx-card h3,.mx-dua h3,.mx-status,.mx-field label,.mx-rakah b{color:#c5e1a5}
     .mx-ar,.mx-ayah .txt,.mx-masjid .nm{color:#e8f0dc}
     .mx-ar .w.ok{color:#a4d165}
@@ -3508,18 +3522,52 @@ window.AQ_CONTENT_VERSION = 21;
           <button class="mx-btn ghost" id="knPrev" type="button">پیچھے</button>
           <button class="mx-btn" id="knNext" type="button" style="margin-top:12px">اگلا قدم ›</button>
         </div>
+        <div id="knExtra"></div>
         <div class="mx-status" id="knStatus" role="status" aria-live="polite"></div>
       </div>
       <div class="mx-card">
-        <h3>پانچ نمازوں کی رکعتیں (فرض)</h3>
-        <div class="mx-rakah">
-          <div><span>فجر</span><b>2</b></div>
-          <div><span>ظہر</span><b>4</b></div>
-          <div><span>عصر</span><b>4</b></div>
-          <div><span>مغرب</span><b>3</b></div>
-          <div><span>عشاء</span><b>4</b></div>
+        <h3>پانچ نمازیں — رکعتیں دیکھنے کے لیے نماز پر ٹیپ کریں</h3>
+        <div class="mx-rakah" id="knPrayers" role="group" aria-label="پانچ نمازیں">
+          <button type="button" data-knprayer="fajr" aria-expanded="false"><span>فجر</span><b>۴</b></button>
+          <button type="button" data-knprayer="dhuhr" aria-expanded="false"><span>ظہر</span><b>۱۲</b></button>
+          <button type="button" data-knprayer="asr" aria-expanded="false"><span>عصر</span><b>۸</b></button>
+          <button type="button" data-knprayer="maghrib" aria-expanded="false"><span>مغرب</span><b>۷</b></button>
+          <button type="button" data-knprayer="isha" aria-expanded="false"><span>عشاء</span><b>۱۷</b></button>
         </div>
-        <div class="mx-note" style="margin-top:8px">یہاں ایک رکعت کا طریقہ سکھایا گیا ہے۔ اتنی ہی رکعتیں اسی طرح دہرائیں، آخری رکعت میں تشہد، درود اور دعا کے بعد سلام پھیریں۔</div>
+        <div class="kn-detail" id="knPrayerDetail" aria-live="polite"></div>
+        <div class="mx-note" style="margin-top:8px">یہاں ایک رکعت کا طریقہ سکھایا گیا ہے۔ اتنی ہی رکعتیں اسی طرح دہرائیں، آخری رکعت میں تشہد، درود اور دعا کے بعد سلام پھیریں۔ سنتِ مؤکدہ وہ ہے جس کی حضرت محمد صلی اللّٰہ علیہ وسلم نے ہمیشہ پابندی فرمائی؛ سنتِ غیر مؤکدہ کبھی پڑھی کبھی چھوڑی؛ نفل اضافی ثواب کے لیے ہیں۔ بعض رکعتوں کی درجہ بندی میں علماء کا اختلاف ہے — یہاں پاکستان میں عام فقہِ حنفی کی ترتیب دی گئی ہے۔</div>
+      </div>
+      <div class="mx-card kn-sajda" id="knSajdaCard">
+        <h3>سجدہ صحیح طریقے سے — کون سا حصہ زمین پر ہو، کون سا نہ ہو</h3>
+        <div>حضرت محمد صلی اللّٰہ علیہ وسلم نے فرمایا کہ سات ہڈیوں پر سجدہ کرنے کا حکم دیا گیا ہے: پیشانی (اور ناک)، دونوں ہاتھ، دونوں گھٹنے اور دونوں پاؤں کی انگلیاں۔ (حوالہ: صحیح بخاری ۸۱۲، صحیح مسلم ۴۹۰)</div>
+        <h4>✅ زمین پر یہ حصے ہوں</h4>
+        <ul>
+          <li><b>پیشانی اور ناک</b> — دونوں زمین پر ٹکے ہوں، صرف پیشانی یا صرف ناک کافی نہیں۔</li>
+          <li><b>دونوں ہتھیلیاں</b> — انگلیاں ملی ہوئی، قبلے کی طرف، کندھوں یا کانوں کے برابر زمین پر۔</li>
+          <li><b>دونوں گھٹنے</b> — زمین پر رکھے ہوں۔</li>
+          <li><b>دونوں پاؤں کی انگلیاں</b> — مڑی ہوئی، انگلیوں کے سرے زمین پر اور قبلے کی طرف۔</li>
+        </ul>
+        <h4>❌ یہ حصے زمین پر نہ ہوں</h4>
+        <ul>
+          <li><b>کہنیاں اور بازو زمین پر نہ بچھائیں</b> — حضرت محمد صلی اللّٰہ علیہ وسلم نے فرمایا: سجدے میں اعتدال رکھو، کوئی اپنے بازو کتے کی طرح نہ بچھائے۔ (حوالہ: صحیح بخاری ۸۲۲، صحیح مسلم ۴۹۳)</li>
+          <li><b>سینہ اور پیٹ</b> زمین سے الگ رہیں (مرد کے لیے رانوں سے بھی الگ — نیچے دیکھیں)۔</li>
+          <li><b>پاؤں زمین سے نہ اٹھیں</b> — انگلیاں زمین پر جمی رہیں، ایڑیاں اوپر رہیں۔</li>
+        </ul>
+        <h4>🧔 مرد کا سجدہ</h4>
+        <ul>
+          <li>کہنیاں پہلوؤں سے الگ اور اوپر اٹھی ہوئی، بازو زمین سے بلند۔</li>
+          <li>پیٹ رانوں سے الگ، کمر سیدھی ڈھلوان کی طرح، سرین اوپر۔</li>
+          <li>پاؤں کھڑے، انگلیاں قبلے کی طرف مڑی ہوئی زمین پر۔</li>
+          <li>ہاتھ کندھوں کے برابر، انگلیاں ملی ہوئی قبلے کی طرف۔</li>
+        </ul>
+        <h4>🧕 عورت کا سجدہ</h4>
+        <ul>
+          <li>فقہِ حنفی کی کتابوں کے مطابق عورت سمٹ کر سجدہ کرے: کہنیاں پہلوؤں سے ملی ہوئی اور زمین کے قریب۔</li>
+          <li>پیٹ رانوں سے ملا ہوا، جسم زیادہ سے زیادہ سمٹا ہوا۔</li>
+          <li>پاؤں دائیں طرف نکال کر، انگلیاں قبلے کی طرف رکھے۔</li>
+          <li>ہاتھ کندھوں کے برابر، انگلیاں ملی ہوئی قبلے کی طرف — یہ مرد و عورت دونوں کے لیے ہے۔</li>
+        </ul>
+        <div class="mx-note" style="margin-top:8px">نوٹ: بعض علماء کے نزدیک مرد و عورت کے سجدے کا بنیادی طریقہ ایک جیسا ہے اور سمٹنے والی تفصیل فقہِ حنفی کی رائے ہے۔ دونوں رائے والے علماء کی نماز درست مانی جاتی ہے — اپنے مسلک کے معتبر عالم کی رہنمائی پر عمل کریں۔ یہ معلومات تعلیم کے لیے ہیں، فتویٰ نہیں۔</div>
       </div>
     </div>
 
@@ -12545,69 +12593,104 @@ window.AQ_CONTENT_VERSION = 21;
 
   /* ---------- 2) Bachon ke liye namaz seekhna (tasveeron ke saath) ---------- */
   function knPose(kind){
+    /* Sir Dec 25: wazih animated human — har step ki posture saaf,
+       haath/paon/ungliyan nazar aayen. Aam namazi ki figure, chehra saada. */
     var bg = '<rect width="320" height="220" fill="#dff2fb"/>'
-      + '<circle cx="282" cy="34" r="17" fill="#ffd54f"/><circle cx="282" cy="34" r="24" fill="none" stroke="#ffd54f" stroke-width="3" stroke-dasharray="4 7"/>'
-      + '<path d="M60 196 L118 96 Q160 62 202 96 L260 196 Z" fill="#ffffff" opacity=".65"/>'
-      + '<path d="M118 96 Q160 62 202 96" fill="none" stroke="#7cb342" stroke-width="5" stroke-linecap="round"/>'
-      + '<polygon points="96,208 224,208 202,168 118,168" fill="#c62828"/>'
-      + '<polygon points="108,202 212,202 196,174 124,174" fill="#e57373"/>'
-      + '<polygon points="160,178 176,192 160,200 144,192" fill="#ffd54f"/>';
-    var skin = '#f2c79b', kurta = '#00897b', pajama = '#ffffff', cap = '#ffffff';
-    function head(cx, cy, tilt){
-      return '<g transform="rotate(' + (tilt || 0) + ' ' + cx + ' ' + cy + ')">'
-        + '<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="' + skin + '"/>'
-        + '<path d="M' + (cx - 15) + ' ' + (cy - 3) + ' A15 15 0 0 1 ' + (cx + 15) + ' ' + (cy - 3) + ' Z" fill="' + cap + '" stroke="#b0bec5" stroke-width="1.5"/></g>';
+      + '<circle cx="284" cy="32" r="16" fill="#ffd54f"/><circle cx="284" cy="32" r="23" fill="none" stroke="#ffd54f" stroke-width="3" stroke-dasharray="4 7"/>'
+      + '<path d="M52 198 L112 92 Q160 56 208 92 L268 198 Z" fill="#ffffff" opacity=".45"/>'
+      + '<rect x="0" y="196" width="320" height="24" fill="#c8e6c9"/>'
+      + '<polygon points="70,210 250,210 228,182 92,182" fill="#b71c1c"/>'
+      + '<polygon points="84,206 236,206 220,188 100,188" fill="#d32f2f"/>'
+      + '<polygon points="160,190 174,199 160,205 146,199" fill="#ffd54f"/>';
+    var skin='#f0bd8d', skinD='#d99a5f', kurta='#00796b', kurtaD='#00594f', paj='#eceff1', pajD='#90a4ae', cap='#ffffff';
+    function head(cx,cy,tilt,side){
+      var face = side
+        ? '<circle cx="'+(cx-6)+'" cy="'+(cy+1)+'" r="2.2" fill="#4e342e"/><path d="M'+(cx-13)+' '+(cy+5)+' q-3 3 1 5" fill="none" stroke="'+skinD+'" stroke-width="2" stroke-linecap="round"/>'
+        : '<circle cx="'+(cx-6)+'" cy="'+(cy+1)+'" r="2.2" fill="#4e342e"/><circle cx="'+(cx+6)+'" cy="'+(cy+1)+'" r="2.2" fill="#4e342e"/>'
+          +'<path d="M'+(cx-4)+' '+(cy+9)+' q4 3 8 0" fill="none" stroke="'+skinD+'" stroke-width="2" stroke-linecap="round"/>';
+      return '<g transform="rotate('+(tilt||0)+' '+cx+' '+cy+')">'
+        +'<circle cx="'+cx+'" cy="'+(cy-15)+'" r="4" fill="'+cap+'" stroke="#b0bec5"/>'
+        +'<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="'+skin+'"/>'
+        +'<path d="M'+(cx-16)+' '+(cy-4)+' A16 16 0 0 1 '+(cx+16)+' '+(cy-4)+' L'+(cx+16)+' '+(cy-1)+' L'+(cx-16)+' '+(cy-1)+' Z" fill="'+cap+'" stroke="#b0bec5" stroke-width="1.5"/>'
+        + face + '</g>';
     }
-    function limb(x1, y1, x2, y2, color, w){
-      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 13) + '" stroke-linecap="round"/>';
+    function seg(x1,y1,x2,y2,color,w){
+      return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+(w||14)+'" stroke-linecap="round"/>';
     }
-    var f = '';
-    if(kind === 'wudu'){
-      f = head(160, 62) + limb(160, 78, 160, 128, kurta, 26)
-        + limb(150, 88, 122, 112, kurta) + limb(170, 88, 198, 112, kurta)
-        + '<circle cx="118" cy="116" r="7" fill="' + skin + '"/><circle cx="202" cy="116" r="7" fill="' + skin + '"/>'
-        + limb(152, 128, 148, 176, pajama, 15) + limb(168, 128, 172, 176, pajama, 15)
-        + '<path d="M96 92 q6 10 0 16 q-6 -6 0 -16" fill="#29b6f6"/><path d="M224 92 q6 10 0 16 q-6 -6 0 -16" fill="#29b6f6"/>'
-        + '<path d="M104 128 q6 10 0 16 q-6 -6 0 -16" fill="#29b6f6"/><path d="M216 128 q6 10 0 16 q-6 -6 0 -16" fill="#29b6f6"/>';
-    } else if(kind === 'takbeer'){
-      f = head(160, 62) + limb(160, 78, 160, 128, kurta, 26)
-        + limb(150, 86, 128, 62, kurta) + limb(170, 86, 192, 62, kurta)
-        + '<circle cx="126" cy="58" r="7" fill="' + skin + '"/><circle cx="194" cy="58" r="7" fill="' + skin + '"/>'
-        + limb(152, 128, 148, 176, pajama, 15) + limb(168, 128, 172, 176, pajama, 15);
-    } else if(kind === 'qiyam'){
-      f = head(160, 62) + limb(160, 78, 160, 128, kurta, 26)
-        + limb(148, 88, 138, 116, kurta) + limb(172, 88, 182, 116, kurta)
-        + limb(138, 116, 176, 104, kurta, 11) + limb(182, 116, 146, 108, kurta, 11)
-        + '<circle cx="178" cy="104" r="6" fill="' + skin + '"/>'
-        + limb(152, 128, 148, 176, pajama, 15) + limb(168, 128, 172, 176, pajama, 15);
-    } else if(kind === 'ruku'){
-      f = limb(196, 128, 192, 176, pajama, 15) + limb(212, 128, 216, 176, pajama, 15)
-        + limb(118, 96, 202, 124, kurta, 26)
-        + limb(132, 104, 188, 150, kurta) + limb(146, 110, 206, 152, kurta)
-        + '<circle cx="190" cy="152" r="7" fill="' + skin + '"/><circle cx="208" cy="154" r="7" fill="' + skin + '"/>'
-        + head(104, 92);
-    } else if(kind === 'qawmah'){
-      f = head(160, 62) + limb(160, 78, 160, 128, kurta, 26)
-        + limb(148, 88, 134, 128, kurta) + limb(172, 88, 186, 128, kurta)
-        + '<circle cx="133" cy="132" r="7" fill="' + skin + '"/><circle cx="187" cy="132" r="7" fill="' + skin + '"/>'
-        + limb(152, 128, 148, 176, pajama, 15) + limb(168, 128, 172, 176, pajama, 15);
-    } else if(kind === 'sajda'){
-      f = limb(214, 168, 176, 158, pajama, 16) + limb(214, 182, 178, 176, pajama, 16)
-        + limb(196, 152, 128, 168, kurta, 26)
-        + limb(140, 160, 112, 186, kurta) + limb(152, 166, 130, 192, kurta)
-        + '<circle cx="108" cy="188" r="7" fill="' + skin + '"/><circle cx="128" cy="194" r="7" fill="' + skin + '"/>'
-        + head(112, 176, -30);
-    } else if(kind === 'jalsa' || kind === 'tashahhud' || kind === 'salam'){
-      var tilt = kind === 'salam' ? 26 : 0;
-      f = limb(128, 186, 196, 186, pajama, 17) + limb(140, 196, 206, 196, pajama, 17)
-        + limb(160, 104, 162, 168, kurta, 27)
-        + limb(150, 116, 134, 162, kurta) + limb(172, 116, 190, 162, kurta)
-        + '<circle cx="133" cy="166" r="7" fill="' + skin + '"/><circle cx="191" cy="166" r="7" fill="' + skin + '"/>'
-        + (kind === 'tashahhud' ? limb(191, 166, 191, 150, skin, 6) : '')
-        + head(160, 86, tilt)
-        + (kind === 'salam' ? '<path d="M196 62 A40 40 0 0 1 214 96" fill="none" stroke="#558b2f" stroke-width="4" stroke-linecap="round"/><polygon points="214,106 204,92 222,90" fill="#558b2f"/>' : '');
+    function hand(x,y,dir){
+      var d=dir||1, f='';
+      for(var i=0;i<4;i++) f+='<line x1="'+(x+d*3)+'" y1="'+(y-4+i*3)+'" x2="'+(x+d*10)+'" y2="'+(y-5+i*3.4)+'" stroke="'+skin+'" stroke-width="3" stroke-linecap="round"/>';
+      return '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+skin+'"/>'+f;
     }
-    return '<svg viewBox="0 0 320 220" aria-hidden="true">' + bg + f + '</svg>';
+    function foot(x,y,dir){
+      var d=dir||1;
+      return '<path d="M'+x+' '+(y-5)+' q'+(d*16)+' -2 '+(d*18)+' 3 q1 5 -6 5 l'+(-d*12)+' 0 Z" fill="'+skin+'"/>';
+    }
+    function torsoFront(){
+      return '<path d="M132 82 Q160 72 188 82 L196 142 Q160 152 124 142 Z" fill="'+kurta+'"/>'
+        +'<path d="M160 80 L160 146" stroke="'+kurtaD+'" stroke-width="3"/>'
+        +'<circle cx="160" cy="94" r="2.4" fill="#fff"/><circle cx="160" cy="108" r="2.4" fill="#fff"/><circle cx="160" cy="122" r="2.4" fill="#fff"/>';
+    }
+    function legsFront(){
+      return seg(146,142,143,186,paj,17)+seg(174,142,177,186,paj,17)
+        +seg(143,182,143,190,pajD,17)+seg(177,182,177,190,pajD,17)
+        +foot(140,196,-1)+foot(180,196,1);
+    }
+    var f='';
+    if(kind==='wudu'){
+      f=legsFront()+torsoFront()
+        +seg(136,90,108,112,kurta)+seg(108,112,100,132,kurta,12)+hand(99,137,-1)
+        +seg(184,90,212,112,kurta)+seg(212,112,220,132,kurta,12)+hand(221,137,1)
+        +head(160,56)
+        +'<path d="M88 104 q7 12 0 19 q-7 -7 0 -19" fill="#29b6f6"/><path d="M232 104 q7 12 0 19 q-7 -7 0 -19" fill="#29b6f6"/>'
+        +'<path d="M92 150 q6 10 0 16 q-6 -6 0 -16" fill="#29b6f6"/><path d="M228 150 q6 10 0 16 q-6 -6 0 -16" fill="#29b6f6"/>';
+    } else if(kind==='takbeer'){
+      f=legsFront()+torsoFront()
+        +seg(136,90,116,66,kurta)+seg(116,66,120,44,kurta,12)+hand(121,38,-1)
+        +seg(184,90,204,66,kurta)+seg(204,66,200,44,kurta,12)+hand(199,38,1)
+        +head(160,56);
+    } else if(kind==='qiyam'){
+      f=legsFront()+torsoFront()
+        +seg(136,90,128,118,kurta)+seg(128,118,158,108,kurta,12)
+        +seg(184,90,192,118,kurtaD)+seg(192,118,164,114,kurtaD,12)
+        +hand(162,107,1)+head(160,56);
+    } else if(kind==='ruku'){
+      f=seg(216,128,214,186,paj,17)+seg(238,128,240,186,paj,17)
+        +foot(211,196,-1)+foot(243,196,1)
+        +'<path d="M104 84 Q170 78 232 116 L224 142 Q160 112 112 108 Z" fill="'+kurta+'"/>'
+        +seg(126,100,196,146,kurta)+seg(142,108,220,148,kurtaD)
+        +hand(199,150,-1)+hand(223,152,1)
+        +head(94,92,18,true);
+    } else if(kind==='qawmah'){
+      f=legsFront()+torsoFront()
+        +seg(136,90,124,122,kurta)+seg(124,122,122,144,kurta,12)+hand(122,150,-1)
+        +seg(184,90,196,122,kurta)+seg(196,122,198,144,kurta,12)+hand(198,150,1)
+        +head(160,56);
+    } else if(kind==='sajda'){
+      /* Side view: peshani+naak zameen par, hatheliyan flat, kohniyan
+         uthay hue, ghutne zameen par, paon ki ungliyan mudi hui */
+      f=seg(238,150,214,186,paj,18)+seg(252,158,230,190,pajD,16)
+        +'<path d="M236 196 q14 -12 8 -22 q10 8 4 20 Z" fill="'+skin+'"/>'
+        +'<path d="M118 158 Q176 118 244 142 L236 168 Q172 146 128 178 Z" fill="'+kurta+'"/>'
+        +seg(140,152,118,168,kurta)+seg(118,168,104,190,kurta,12)
+        +seg(156,158,140,176,kurtaD)+seg(140,176,128,194,kurtaD,12)
+        +hand(98,194,-1)+hand(124,197,-1)
+        +head(104,182,-38,true);
+    } else if(kind==='jalsa'||kind==='tashahhud'||kind==='salam'){
+      var tilt=kind==='salam'?30:0;
+      f='<path d="M104 196 Q108 172 142 168 L196 168 Q224 172 226 196 Z" fill="'+paj+'" stroke="'+pajD+'" stroke-width="2"/>'
+        +seg(116,188,198,188,pajD,13)+seg(198,188,216,180,paj,13)
+        +seg(124,178,150,192,pajD,10)+seg(206,178,182,192,pajD,10)
+        +foot(218,188,1)
+        +'<path d="M134 96 Q160 86 186 96 L192 170 Q160 178 128 170 Z" fill="'+kurta+'"/>'
+        +'<path d="M160 94 L160 172" stroke="'+kurtaD+'" stroke-width="3"/>'
+        +seg(138,104,126,140,kurta)+seg(126,140,138,166,kurta,12)+hand(141,170,-1)
+        +seg(182,104,194,140,kurta)+seg(194,140,186,166,kurta,12)+hand(184,170,1)
+        +(kind==='tashahhud'?seg(190,168,196,148,skin,5):'')
+        +head(160,70,tilt)
+        +(kind==='salam'?'<path d="M202 48 A44 44 0 0 1 222 88" fill="none" stroke="#558b2f" stroke-width="4" stroke-linecap="round"/><polygon points="222,99 211,84 230,82" fill="#558b2f"/>':'');
+    }
+    return '<svg viewBox="0 0 320 220" aria-hidden="true">'+bg+'<g class="kn-fig">'+f+'</g></svg>';
   }
   var KN_STEPS = [
     { pose:'wudu', t:'پہلا قدم — وضو اور نیت', haw:'حوالہ: قرآن مجید، سورۃ النمل ۲۷:۳۰ (بسم اللّٰہ)؛ وضو سورۃ المائدہ ۵:۶۔', how:'پہلے وضو کرو، صاف جگہ پر قبلے کی طرف منہ کر کے کھڑے ہو جاؤ اور دل میں نیت کرو کہ میں اللّٰہ کے لیے نماز پڑھتا ہوں۔',
@@ -12620,7 +12703,7 @@ window.AQ_CONTENT_VERSION = 21;
       say:'سُبْحَانَ رَبِّيَ الْعَظِيمِ', mean:'پاک ہے میرا رب، عظمت والا۔' },
     { pose:'qawmah', t:'پانچواں قدم — رکوع سے کھڑے ہونا', haw:'حوالہ: صحیح مسلم ۴۰۹۔', how:'کھڑے ہوتے ہوئے کہو: سمع اللّٰہ لمن حمدہ، پھر سیدھے کھڑے ہو کر کہو: ربنا ولک الحمد۔',
       say:'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ رَبَّنَا وَلَكَ الْحَمْدُ', mean:'اللّٰہ نے اس کی سن لی جس نے اس کی تعریف کی۔ اے ہمارے رب! تیرے ہی لیے سب تعریف ہے۔' },
-    { pose:'sajda', t:'چھٹا قدم — سجدہ', haw:'حوالہ: صحیح مسلم ۷۷۲۔', how:'اللّٰہ اکبر کہہ کر سجدے میں جاؤ، پیشانی زمین پر رکھو اور تین مرتبہ پڑھو۔',
+    { pose:'sajda', t:'چھٹا قدم — سجدہ', haw:'حوالہ: صحیح مسلم ۷۷۲۔', how:'اللّٰہ اکبر کہہ کر سجدے میں جاؤ۔ پیشانی اور ناک، دونوں ہتھیلیاں، دونوں گھٹنے اور پاؤں کی انگلیاں زمین پر ہوں؛ کہنیاں زمین پر نہ بچھاؤ۔ تین مرتبہ پڑھو۔ نیچے مرد و عورت کے سجدے کی مکمل تفصیل دی گئی ہے۔',
       say:'سُبْحَانَ رَبِّيَ الْأَعْلَى', mean:'پاک ہے میرا رب، سب سے بلند۔' },
     { pose:'jalsa', t:'ساتواں قدم — دو سجدوں کے درمیان بیٹھنا', haw:'حوالہ: سنن ابی داؤد ۸۵۰۔', how:'اللّٰہ اکبر کہہ کر بیٹھ جاؤ، یہ دعا پڑھو، پھر دوسرا سجدہ اسی طرح کرو۔ اس سے ایک رکعت پوری ہو گئی!',
       say:'اللّٰهُمَّ اغْفِرْ لِي وَارْحَمْنِي', mean:'اے اللّٰہ! مجھے بخش دے اور مجھ پر رحم فرما۔' },
@@ -12644,8 +12727,39 @@ window.AQ_CONTENT_VERSION = 21;
     }).join('');
     mxEl('knPrev').disabled = knIdx === 0;
     mxEl('knNext').textContent = knIdx === KN_STEPS.length - 1 ? 'پھر سے شروع کرو' : 'اگلا قدم ›';
+    mxEl('knExtra').innerHTML = st.pose === 'sajda'
+      ? '<div class="kn-detail kn-sajda"><h4>سجدے میں کون سا حصہ زمین پر ہو؟</h4>'
+        + '<div>✅ <b>زمین پر:</b> پیشانی اور ناک، دونوں ہتھیلیاں (انگلیاں قبلے کی طرف)، دونوں گھٹنے، دونوں پاؤں کی انگلیاں۔ (صحیح بخاری ۸۱۲، صحیح مسلم ۴۹۰)</div>'
+        + '<div>❌ <b>زمین پر نہ ہوں:</b> کہنیاں اور بازو نہ بچھائیں، سینہ زمین سے الگ رہے۔ (صحیح بخاری ۸۲۲، صحیح مسلم ۴۹۳)</div>'
+        + '<div>🧔 <b>مرد:</b> کہنیاں پہلوؤں سے الگ اوپر اٹھی ہوئی، پیٹ رانوں سے الگ، پاؤں کھڑے انگلیاں قبلے کی طرف۔</div>'
+        + '<div>🧕 <b>عورت:</b> فقہِ حنفی کے مطابق سمٹ کر — کہنیاں پہلوؤں سے ملی ہوئی، پیٹ رانوں سے ملا ہوا، پاؤں دائیں طرف۔ بعض علماء کے نزدیک بنیادی طریقہ مرد و عورت کے لیے ایک جیسا ہے۔</div>'
+        + '<div class="mx-note">مکمل تفصیل نیچے «سجدہ صحیح طریقے سے» والے حصے میں ہے۔</div></div>'
+      : '';
     mxEl('knStatus').textContent = knIdx === KN_STEPS.length - 1
       ? 'شاباش! تم نے نماز کا پورا طریقہ سیکھ لیا ⭐ روز پانچ وقت نماز پڑھو۔' : '';
+  }
+  var KN_PRAYERS = {
+    fajr:{name:'فجر کی نماز', rows:[[2,'سنتِ مؤکدہ'],[2,'فرض']], haw:'حوالہ: فجر کی دو سنت حضرت محمد صلی اللّٰہ علیہ وسلم کبھی نہیں چھوڑتے تھے — صحیح بخاری ۱۱۶۹، صحیح مسلم ۷۲۴۔'},
+    dhuhr:{name:'ظہر کی نماز', rows:[[4,'سنتِ مؤکدہ'],[4,'فرض'],[2,'سنتِ مؤکدہ'],[2,'نفل']], haw:'حوالہ: ظہر سے پہلے چار اور بعد میں دو سنت — جامع ترمذی ۴۲۸؛ بارہ سنتِ مؤکدہ — صحیح مسلم ۷۲۸۔'},
+    asr:{name:'عصر کی نماز', rows:[[4,'سنتِ غیر مؤکدہ'],[4,'فرض']], haw:'حوالہ: عصر سے پہلے چار رکعت پڑھنے والے پر رحمت کی دعا — جامع ترمذی ۴۳۰، سنن ابی داؤد ۱۲۷۱۔'},
+    maghrib:{name:'مغرب کی نماز', rows:[[3,'فرض'],[2,'سنتِ مؤکدہ'],[2,'نفل']], haw:'حوالہ: مغرب کے بعد دو سنت — صحیح مسلم ۷۲۸ (بارہ سنتِ مؤکدہ)۔'},
+    isha:{name:'عشاء کی نماز', rows:[[4,'سنتِ غیر مؤکدہ'],[4,'فرض'],[2,'سنتِ مؤکدہ'],[2,'نفل'],[3,'وتر (واجب)'],[2,'نفل']], haw:'حوالہ: عشاء کے بعد دو سنت — صحیح مسلم ۷۲۸؛ وتر — سنن ابی داؤد ۱۴۱۶۔ وتر فقہِ حنفی میں واجب، دیگر علماء کے نزدیک سنتِ مؤکدہ ہے۔'}
+  };
+  function knShowPrayer(key){
+    var pr = KN_PRAYERS[key]; if(!pr) return;
+    var total = 0, html = '<h4>' + pr.name + ' — کل رکعتیں</h4>';
+    pr.rows.forEach(function(r, i){
+      total += r[0];
+      html += '<div class="kn-row"><span>' + (i + 1) + '۔ ' + r[1] + '</span><b>' + r[0] + ' رکعت</b></div>';
+    });
+    html += '<div class="kn-total">کل: ' + total + ' رکعتیں</div>'
+      + '<div class="mx-note">' + pr.haw + '</div>';
+    mxEl('knPrayerDetail').innerHTML = html;
+    mxEl('knPrayers').querySelectorAll('[data-knprayer]').forEach(function(b){
+      var on = b.getAttribute('data-knprayer') === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
   }
   function knOpen(){
     if(!knBuilt){
@@ -12656,6 +12770,11 @@ window.AQ_CONTENT_VERSION = 21;
         knIdx = knIdx === KN_STEPS.length - 1 ? 0 : knIdx + 1;
         knRender();
       });
+      mxEl('knPrayers').addEventListener('click', function(e){
+        var b = e.target.closest('[data-knprayer]'); if(!b) return;
+        knShowPrayer(b.getAttribute('data-knprayer'));
+      });
+      knShowPrayer('fajr');
       mxEl('knListen').addEventListener('click', function(){
         if(window.speechSynthesis && speechSynthesis.speaking){ mxStopSpeak(); this.textContent = 'سنو 🔊'; return; }
         var btn = this;
