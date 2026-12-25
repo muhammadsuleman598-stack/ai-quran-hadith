@@ -1791,6 +1791,17 @@ window.AQ_CONTENT_VERSION = 21;
   .st-btn:active{transform:scale(.97)}
   .st-btn.dl{background:linear-gradient(140deg,#eec95f,#c9972f);color:#241a02}
   .st-btn.sh{background:linear-gradient(140deg,#7CB342,#33691E);color:#fff}
+
+  /* Sir Dec 25 v36: Allah ka naam — Jameel Nastaleeq mein shad/khari zabar
+     nazar nahi aata tha, is liye ye lafz Naskh stack mein halka bara dikhta
+     hai taake nishan saaf nazar aayen. Baaki Urdu Nastaleeq hi rehti hai. */
+  .aq-allah{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Naskh Arabic",Arial,sans-serif;
+    font-size:1.14em;font-weight:600;letter-spacing:0}
+  /* Status progress bars (WhatsApp style) */
+  .st-progress{position:absolute;top:10px;left:14px;right:56px;display:flex;gap:5px;z-index:3;direction:ltr}
+  .st-progress .st-seg{flex:1;height:3.5px;border-radius:99px;background:rgba(246,221,138,.28);overflow:hidden}
+  .st-progress .st-seg i{display:block;height:100%;width:0;background:#f6dd8a;border-radius:99px}
+  .st-card{touch-action:pan-y;-webkit-user-select:none;user-select:none}
   .st-close{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;
     border-radius:50%;border:1px solid rgba(217,164,65,.7);background:rgba(13,11,7,.55);
     color:#f6dd8a;font-size:17px;display:flex;align-items:center;justify-content:center;z-index:2}
@@ -3987,6 +3998,7 @@ window.AQ_CONTENT_VERSION = 21;
 <div class="st-overlay" id="stOverlay" role="dialog" aria-modal="true" aria-label="Status card">
   <div class="st-wrap">
     <div class="st-card" id="stCard">
+      <div class="st-progress" id="stProgress" aria-hidden="true"></div>
       <button type="button" class="st-close" id="stClose" aria-label="Band karein">✕</button>
       <div class="stc-ico"><span class="st-face" id="stcFace"><svg viewBox="0 0 24 24" id="stcSvg" aria-hidden="true"></svg></span></div>
       <div class="stc-title" id="stcTitle" lang="ur" dir="rtl"></div>
@@ -9580,8 +9592,58 @@ window.AQ_CONTENT_VERSION = 21;
   var stOverlay = document.getElementById('stOverlay');
   var stCurrent = null; /* {cat, item, title, dateLabel} */
 
+  /* Sir Dec 25 v36: WhatsApp-style status navigation — daayein tap agla,
+     baayein tap pichla, swipe se change, dabaa kar rakho to ruk jaye,
+     progress bars + auto-next. Download/Share/Close/Hawala buttons apna
+     kaam karte hain, un par tap status change nahi karta. */
+  var ST_ORDER = ['ayat','hadees','dua','wali','naseehat','news'];
+  var ST_DUR = 10000;
+  var stIdx = 0, stTimer = null, stStartedAt = 0, stRemaining = ST_DUR, stHeld = false;
+  function stRenderProgress(frac){
+    var box = document.getElementById('stProgress');
+    if(!box) return;
+    if(box.children.length !== ST_ORDER.length){
+      box.innerHTML = '';
+      for(var i=0;i<ST_ORDER.length;i++){
+        var seg=document.createElement('span'); seg.className='st-seg';
+        seg.appendChild(document.createElement('i')); box.appendChild(seg);
+      }
+    }
+    for(var j=0;j<ST_ORDER.length;j++){
+      var fill = box.children[j].firstChild;
+      fill.style.width = (j<stIdx ? 100 : (j===stIdx ? Math.round(frac*100) : 0)) + '%';
+    }
+  }
+  function stStopTimer(){ if(stTimer){ clearInterval(stTimer); stTimer=null; } }
+  function stStartTimer(){
+    stStopTimer();
+    stStartedAt = Date.now();
+    stTimer = setInterval(function(){
+      var left = stRemaining - (Date.now()-stStartedAt);
+      if(left<=0){ stStopTimer(); stGo(1); return; }
+      stRenderProgress(1-(left/ST_DUR));
+    },50);
+    stRenderProgress(1-(stRemaining/ST_DUR));
+  }
+  function stPauseTimer(){
+    if(stHeld) return; stHeld=true;
+    if(stTimer){ stRemaining = Math.max(0, stRemaining-(Date.now()-stStartedAt)); stStopTimer(); }
+    stRenderProgress(1-(stRemaining/ST_DUR));
+  }
+  function stResumeTimer(){
+    if(!stHeld) return; stHeld=false;
+    if(stOverlay.classList.contains('on')) stStartTimer();
+  }
+  function stGo(dir){
+    var n = stIdx + dir;
+    if(n >= ST_ORDER.length){ closeStatus(); return; }
+    if(n < 0) n = 0;
+    stIdx = n;
+    openStatus(ST_ORDER[stIdx]);
+  }
   window.openStatus = function(catId){ openStatus(catId); };
   function openStatus(catId){
+    var oi = ST_ORDER.indexOf(catId); if(oi>=0) stIdx = oi;
     var meta = STATUS_CATS[catId];
     var list = STATUS_CONTENT[catId] || [];
     if(!meta || !list.length) return;
@@ -9606,11 +9668,47 @@ window.AQ_CONTENT_VERSION = 21;
     document.getElementById('stcRef').textContent = item.r || '';
     stOverlay.classList.add('on');
     document.body.style.overflow = 'hidden';
+    stRemaining = ST_DUR; stHeld = false;
+    stRenderProgress(0);
+    stStartTimer();
   }
   function closeStatus(){
+    stStopTimer(); stHeld=false;
     stOverlay.classList.remove('on');
     document.body.style.overflow = '';
   }
+  /* Tap / swipe / hold — sirf card par; buttons (close, hawala) aur card
+     se bahir Download/Share is se bahir hain. */
+  (function(){
+    var card = document.getElementById('stCard');
+    if(!card) return;
+    var px=0, py=0, pt=0, pid=null, onBtn=false;
+    card.addEventListener('pointerdown', function(e){
+      if(!stOverlay.classList.contains('on')) return;
+      pid=e.pointerId; px=e.clientX; py=e.clientY; pt=Date.now();
+      onBtn = !!(e.target.closest && e.target.closest('button,a'));
+      stPauseTimer();
+    });
+    card.addEventListener('pointerup', function(e){
+      if(e.pointerId!==pid) return; pid=null;
+      var dx=e.clientX-px, dy=e.clientY-py, dt=Date.now()-pt;
+      if(onBtn){ stResumeTimer(); return; }
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.2){
+        stHeld=false; stGo(dx<0 ? 1 : -1); return;
+      }
+      if(dt<350 && Math.abs(dx)<12 && Math.abs(dy)<12){
+        var r=card.getBoundingClientRect();
+        stHeld=false; stGo(e.clientX > r.left+r.width/2 ? 1 : -1); return;
+      }
+      stResumeTimer();
+    });
+    card.addEventListener('pointercancel', function(){ pid=null; stResumeTimer(); });
+    document.addEventListener('keydown', function(e){
+      if(!stOverlay.classList.contains('on')) return;
+      if(e.key==='ArrowRight') stGo(1);
+      else if(e.key==='ArrowLeft') stGo(-1);
+    });
+  })();
   document.getElementById('statusRow').addEventListener('click', function(e){
     var b = e.target.closest('[data-stcat]');
     if(b) openStatus(b.getAttribute('data-stcat'));
@@ -9758,7 +9856,7 @@ window.AQ_CONTENT_VERSION = 21;
     return stCurrent.title + ' — ' + stCurrent.dateLabel + '\n'
       + (item.title ? item.title + '\n' : '')
       + (item.ar ? item.ar + '\n' : '')
-      + (item.t || '') + '\n— ' + (item.r || '')
+      + (window.aqFixAllah ? window.aqFixAllah(item.t || '') : (item.t || '')) + '\n— ' + (window.aqFixAllah ? window.aqFixAllah(item.r || '') : (item.r || ''))
       + '\nQuran Ai — Qibla & Namaz Time'
       + '\nروزانہ حدیث، آیت اور دعا کے لیے ایپ ڈاؤن لوڈ کریں — Search: Quran Ai';
   }
@@ -13850,6 +13948,90 @@ window.AQ_CONTENT_VERSION = 21;
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden) setTimeout(check,800);
   });
+})();
+</script>
+<script>
+/* Sir Dec 25 v36 — Allah ka naam hamesha shad + khari zabar ke saath.
+   Wajah: kuch text bahir ke data files se aata hai jahan plain
+   "اللہ" hota hai, aur Jameel Nastaleeq mein shad/khari zabar ke
+   nishan nazar bhi nahi aate thay. Ye runtime fix screen par
+   dikhane se pehle har text node mein plain naam ko "اللّٰہ" kar
+   deta hai aur us lafz ko .aq-allah (Naskh, halka bara) mein
+   lapet deta hai taake nishan saaf dikhen. Quran ki Arabic asal
+   text (lang="ar" / Arabic classes) ko haath nahi lagaya jata —
+   wahan naam apni asal shakal mein hai. English "Allah" waisa hi. */
+(function(){
+  var PLAIN = /اللّہ|اللٰہ|اللہ/g;
+  var GOOD = 'اللّٰہ';
+  window.aqFixAllah = function(t){
+    return (t==null?'':String(t)).replace(PLAIN, GOOD);
+  };
+  var SKIP = 'script,style,textarea,input,select,option,[lang="ar"],.aq-allah,.stc-ar,.aarab,.dua-ar,.reader .ar,.wbw-chips,.wchip';
+  function skipNode(node){
+    var el = node.parentElement;
+    if(!el) return true;
+    if(el.closest && el.closest(SKIP)) return true;
+    return false;
+  }
+  function processText(node){
+    if(!node || node.nodeType!==3 || skipNode(node)) return;
+    var t = node.nodeValue;
+    if(!t || (t.indexOf('اللہ')===-1 && t.indexOf(GOOD)===-1 && t.indexOf('اللّہ')===-1 && t.indexOf('اللٰہ')===-1)) return;
+    t = t.replace(PLAIN, GOOD);
+    if(t.indexOf(GOOD)===-1) return;
+    var frag = document.createDocumentFragment();
+    var parts = t.split(GOOD);
+    for(var i=0;i<parts.length;i++){
+      if(parts[i]) frag.appendChild(document.createTextNode(parts[i]));
+      if(i<parts.length-1){
+        var sp=document.createElement('span');
+        sp.className='aq-allah'; sp.textContent=GOOD;
+        frag.appendChild(sp);
+      }
+    }
+    node.parentNode.replaceChild(frag, node);
+  }
+  function processTree(root){
+    if(!root) return;
+    if(root.nodeType===3){ processText(root); return; }
+    if(root.nodeType!==1) return;
+    if(root.closest && root.closest(SKIP) && !root.classList.contains('aq-allah')) {
+      /* Arabic hisse ke andar nahi jana */
+      if(root.matches && root.matches(SKIP)) return;
+    }
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes=[], n;
+    while((n=walker.nextNode())) nodes.push(n);
+    for(var i=0;i<nodes.length;i++) processText(nodes[i]);
+    /* attributes: placeholder / aria-label / title */
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
+    for(var j=0;j<els.length;j++){
+      ['placeholder','aria-label','title'].forEach(function(a){
+        var v=els[j].getAttribute(a);
+        if(v && v.indexOf('اللہ')!==-1) els[j].setAttribute(a, v.replace(PLAIN,GOOD));
+      });
+    }
+  }
+  function init(){
+    processTree(document.body);
+    var pending=[], scheduled=false;
+    function flush(){
+      scheduled=false;
+      var list=pending; pending=[];
+      for(var i=0;i<list.length;i++) processTree(list[i]);
+    }
+    var obs=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='characterData') pending.push(m.target);
+        for(var j=0;j<m.addedNodes.length;j++) pending.push(m.addedNodes[j]);
+      }
+      if(pending.length && !scheduled){ scheduled=true; setTimeout(flush,30); }
+    });
+    obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 </body>

@@ -1,6 +1,6 @@
 {
- "version": 35,
+ "version": 36,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "f786fd64c7d07cfc0cae1354a48e811b400d2845bc0f98f2128ef79120a9853d",
- "note": "Quran Ai v35: Zubani Sunana reset button — dobara chhupayen, counts zero, mic band (Sir Dec 25)"
+ "sha256": "66766ac71048c9e93dc79106313fded5525e42c49956f2e3e6745f2d7d773d6b",
+ "note": "Quran Ai v36: Allah ka naam hamesha shad+khari zabar (runtime fix, Naskh span) + status WhatsApp navigation tap/swipe/hold/progress/auto-next (Sir Dec 25)"
 }
