@@ -2709,7 +2709,7 @@ window.AQ_CONTENT_VERSION = 21;
           <button type="button" data-tune="chime">Soft Chime</button>
         </div>
         <div class="haiya-row"><span><strong>Haiya Al Salah</strong> <span lang="ur">— نماز کے وقت پر آواز</span><br><small>Adhan recording by 3omar Faruq, CC BY 3.0</small></span><button class="aswitch" type="button" role="switch" aria-checked="true" aria-label="Haiya Al Salah audio" id="haiyaToggle"></button></div>
-        <div id="alarmList"></div>
+        <div id="haiyaPermBox" style="display:none;margin:8px 0"><button type="button" id="haiyaPermBtn" style="width:100%;padding:12px;border:none;border-radius:14px;background:var(--green-dark,#14532d);color:#fff;font-size:15px;font-weight:800;cursor:pointer"><span lang="ur">ایپ بند ہو تب بھی آواز آئے — اجازت دیں</span></button><div class="note" lang="ur" dir="rtl" style="text-align:right">اجازت والے صفحے پر ”Alarms &amp; reminders“ اور notifications آن کریں، اور بیٹری سیٹنگ میں Quran Ai کو ”Unrestricted“ رکھیں، ورنہ ایپ بند ہونے پر آواز نہیں آئے گی۔ طلوعِ آفتاب (sunrise) پر کوئی آواز نہیں آئے گی، صرف پانچ نمازوں پر آئے گی۔</div></div><div id="alarmList"></div>
         <div class="note">Har namaz ke waqt par Azaan (ya jo tune chuni ho) khud-ba-khud bajti hai — koi toggle ON karna zaroori nahi. Is ke ilawa jo namaz ON hogi, us ke alarm waqt par bhi alarm bajega. Waqt par tap karke har alarm ka time badal sakte hain — namaz se pehle ya baad, jo marzi; default waqt namaz ka waqt hi hai. Choices, badle hue waqt aur tune is device par save rehte hain, app band karke kholne par bhi yaad rehte hain. Azaan aur alarm ke liye app ka khula hona zaroori hai.</div>
         <button class="mini-btn" id="alarmTest" type="button" style="width:100%">Test — alarm ki awaaz sunain</button>
       </div>
@@ -3707,6 +3707,7 @@ window.AQ_CONTENT_VERSION = 21;
   <div class="ab-t"><b id="alarmBannerTitle">Namaz ka waqt ho gaya</b><span id="alarmBannerSub"></span></div>
   <button id="alarmStop" type="button">Stop</button>
 </div>
+<button id="haiyaStopFloat" type="button" aria-label="Awaz band karein" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:9999;background:#c0392b;color:#fff;border:none;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer">⏹ <span lang="ur">آواز بند کریں</span> Stop</button>
 
 <!-- First-launch language picker — sirf pehli dafa dikhta hai, jab tak
      localStorage 'aq_app_lang' mein koi choice save na ho. Choice tap
@@ -6816,6 +6817,7 @@ window.AQ_CONTENT_VERSION = 21;
   }
   function stopAlarm(){
     stopAlarmSound();
+    haiyaStopShow(false);
     document.getElementById('alarmBanner').classList.remove('on');
   }
   /* Sir Dec 24: namaz ke waqt par Haiya Al Salah audio (29s, 2 baar).
@@ -6832,10 +6834,100 @@ window.AQ_CONTENT_VERSION = 21;
     haiyaOn = !haiyaOn;
     try{ localStorage.setItem('aq_haiya_on', haiyaOn ? '1' : '0'); }catch(e){}
     renderHaiyaToggle();
+    syncNativeHaiya();
     if(haiyaOn){ alarmAudio(); playTune(false); }
     toast(haiyaOn ? 'Haiya Al Salah ON — namaz ke waqt par bajegi' : 'Haiya Al Salah OFF');
   });
   renderHaiyaToggle();
+
+  /* Sir Dec 25: floating stop button + native (band app) Haiya alarm.
+     Sunrise par kabhi audio nahi — sirf ORDER ki 5 namazein. */
+  function haiyaStopShow(on){
+    var b = document.getElementById('haiyaStopFloat');
+    if(b) b.style.display = on ? 'block' : 'none';
+  }
+  function haiyaNative(){ return (window.QuranAiNative && window.QuranAiNative.scheduleHaiya) ? window.QuranAiNative : null; }
+  function syncNativeHaiya(){
+    var nat = haiyaNative(); if(!nat) return;
+    if(typeof haiyaOn === 'undefined') return; /* abhi toggle load nahi hua */
+    try{
+      var items = [];
+      if(haiyaOn && typeof prayerTimesFor === 'function' && typeof currentCity !== 'undefined' && currentCity){
+        var base = cityNow();
+        for(var d = 0; d < 7; d++){
+          var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d);
+          var t = prayerTimesFor(currentCity[2], currentCity[3],
+            dt.getFullYear(), dt.getMonth() + 1, dt.getDate(), tzOffsetMin(aqTz, new Date()));
+          ORDER.forEach(function(k){
+            var mins = ((t[k] + adjOf(k)) % 1440 + 1440) % 1440;
+            var epoch = Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), 0, mins)
+              - tzOffsetMin(aqTz, new Date(epochGuess(dt, mins))) * 60000;
+            if(epoch > Date.now() + 5000) items.push({t: epoch, name: PNAMES[k]});
+          });
+        }
+      }
+      nat.scheduleHaiya(JSON.stringify({enabled: !!haiyaOn, items: items}));
+    }catch(e){}
+  }
+
+  /* Sir Dec 25: daily status notifications — Ayat 7 AM, phir har ghante ek
+     (Hadees 8, Dua 9, Qaul 10, Naseehat 11, News 12). Native alarm se
+     app band ho tab bhi aati hain, tap par wahi status khulta hai. */
+  function syncStatusNative(){
+    var nat = haiyaNative();
+    if(!nat || !nat.scheduleStatus) return;
+    if(typeof STATUS_CATS === 'undefined' || typeof STATUS_CONTENT === 'undefined') return;
+    try{
+      var order = [['ayat',7],['hadees',8],['dua',9],['wali',10],['naseehat',11],['news',12]];
+      var salts = {hadees:0, ayat:1, dua:2, naseehat:3, wali:4};
+      var items = [];
+      var base = cityNow();
+      for(var d = 0; d < 7; d++){
+        var dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d);
+        var doy = Math.floor((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate())
+          - Date.UTC(dt.getFullYear(), 0, 0)) / 86400000);
+        order.forEach(function(pair){
+          var cat = pair[0], hour = pair[1];
+          var list = STATUS_CONTENT[cat] || [];
+          if(!list.length) return;
+          var item;
+          if(cat === 'news') item = list[0];
+          else {
+            var idx = ((doy + (salts[cat] || 0) * 11) % list.length + list.length) % list.length;
+            item = list[idx];
+          }
+          var body = (item.t || '').slice(0, 180);
+          var epoch = Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), hour, 0)
+            - tzOffsetMin(aqTz, new Date()) * 60000;
+          if(epoch > Date.now() + 5000){
+            items.push({t: epoch, cat: cat,
+              title: (STATUS_CATS[cat] && STATUS_CATS[cat].label) || 'Quran Ai',
+              body: body});
+          }
+        });
+      }
+      nat.scheduleStatus(JSON.stringify({items: items}));
+    }catch(e){}
+  }
+  function epochGuess(dt, mins){
+    return Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), 0, mins) - tzOffsetMin(aqTz, new Date()) * 60000;
+  }
+  var haiyaStopBtn = document.getElementById('haiyaStopFloat');
+  if(haiyaStopBtn) haiyaStopBtn.addEventListener('click', function(){
+    var nat = haiyaNative();
+    if(nat && nat.stopHaiya){ try{ nat.stopHaiya(); }catch(e){} }
+    stopAlarm();
+  });
+  var haiyaPermBtn = document.getElementById('haiyaPermBtn');
+  if(haiyaPermBtn) haiyaPermBtn.addEventListener('click', function(){
+    var nat = haiyaNative();
+    if(nat && nat.requestHaiyaPermissions){ try{ nat.requestHaiyaPermissions(); }catch(e){} }
+  });
+  if(haiyaNative()){
+    var pb = document.getElementById('haiyaPermBox');
+    if(pb) pb.style.display = 'block';
+    setTimeout(function(){ syncNativeHaiya(); syncStatusNative(); }, 1500);
+  }
   function fireAlarm(k, isAzaan){
     if(isAzaan && !haiyaOn){
       document.getElementById('alarmBannerTitle').textContent = PNAMES[k] + ' — namaz ka waqt';
@@ -6853,8 +6945,9 @@ window.AQ_CONTENT_VERSION = 21;
       document.getElementById('alarmBannerSub').textContent = fmt12(alarmTime(k)) + ' — namaz ka alarm baj raha hai (namaz ' + fmt12(TIMES[k]) + ')';
     }
     document.getElementById('alarmBanner').classList.add('on');
+    haiyaStopShow(true);
     stopAlarmSound();
-    playTune(false); /* Haiya Al Salah sirf ek dafa, loop nahi */
+    if(!(isAzaan && haiyaNative())) playTune(false); /* Haiya Al Salah sirf ek dafa, loop nahi; native ho to band-app alarm hi bajata hai */
     if(!ALARM_TUNES[alarmTune].file){
       alarmLoop = setInterval(function(){ playTune(true); }, ALARM_TUNES[alarmTune].len + 1400);
     }
@@ -9265,6 +9358,7 @@ window.AQ_CONTENT_VERSION = 21;
   var stOverlay = document.getElementById('stOverlay');
   var stCurrent = null; /* {cat, item, title, dateLabel} */
 
+  window.openStatus = function(catId){ openStatus(catId); };
   function openStatus(catId){
     var meta = STATUS_CATS[catId];
     var list = STATUS_CONTENT[catId] || [];
@@ -9682,6 +9776,8 @@ window.AQ_CONTENT_VERSION = 21;
     /* Alarm defaults bhi naye shehar ke auqaat se refresh hon
        (user ke custom alarm waqt mehfooz rehte hain) */
     if(typeof renderAlarms === 'function') renderAlarms();
+    if(typeof syncNativeHaiya === 'function') syncNativeHaiya();
+    if(typeof syncStatusNative === 'function') syncStatusNative();
     if(typeof renderRamCal === 'function') renderRamCal();
     tickHero();
   }

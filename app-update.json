@@ -1,6 +1,6 @@
 {
- "version": 27,
+ "version": 28,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "88345b7e5e0700a22f639ec3b2fae8e938e3eee0a7df480f80e78edc78819317",
- "note": "Quran Ai v27: Tilawat Check panel ke andar wali bari green islaah list/heading remove — sirf floating green pill, tap par audio"
+ "sha256": "9ff4eb73ed6489e9c1d10c6b7264212002e9da6d1160f4db077e60561f5d7341",
+ "note": "Quran Ai v28: Haiya Al Salah band app mein bhi (native exact alarm, APK v18), floating stop button, sunrise par audio nahi, daily status notifications Ayat 7AM phir har ghante"
 }
