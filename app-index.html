@@ -567,7 +567,7 @@ window.AQ_CONTENT_VERSION = 21;
   .tm-w.ok{color:#a5d6a7;background:rgba(46,125,50,.45)}
   .tm-w.bad{color:#fff;background:rgba(198,40,40,.5);outline:2px dashed #ef5350;outline-offset:1px}
   .tm-w.hint{color:#ffe082;background:rgba(201,151,47,.4)}
-  .tm-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .tm-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
   .tm-btn{min-height:52px;border-radius:14px;border:1.5px solid rgba(174,213,129,.75);
     background:rgba(0,0,0,.3);color:#eaf5d8;font-size:16px;font-weight:700;line-height:1.8;padding:8px 6px}
   .tm-btn:active{transform:scale(.97)}
@@ -3766,6 +3766,7 @@ window.AQ_CONTENT_VERSION = 21;
           <button class="tm-btn" id="tmPeek" type="button" lang="ur" dir="rtl" data-ur="دکھاؤ" data-en="Show">دکھاؤ</button>
           <button class="tm-btn" id="tmNext" type="button" lang="ur" dir="rtl" data-ur="اگلا لفظ" data-en="Next word">اگلا لفظ</button>
           <button class="tm-btn" id="tmPlay" type="button" lang="ur" dir="rtl" data-ur="قاری سنیں" data-en="Listen">قاری سنیں</button>
+          <button class="tm-btn" id="tmReset" type="button" lang="ur" dir="rtl" data-ur="↺ دوبارہ چھپائیں" data-en="↺ Hide all again">↺ دوبارہ چھپائیں</button>
         </div>
         <button class="tm-mic" id="tmMic" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
@@ -13268,6 +13269,29 @@ window.AQ_CONTENT_VERSION = 21;
     }
     mic.stop().then(done).catch(done);
   }
+  function tmReset(){
+    if(tmState === 'loading' || tmState === 'stopping'){
+      tmStatus(tmUr() ? 'ذرا رکیں، تیاری مکمل ہونے پر دوبارہ چھپائیں۔'
+                      : 'Please wait for preparation, then hide again.');
+      return;
+    }
+    stopAudio();
+    function finish(){
+      tmState = 'idle'; tmSession = null;
+      tmSetPickers(true); tmMicUI();
+      tmEl('tmProg').hidden = true;
+      tmRender();
+      tmStatus(tmUr() ? 'سارے الفاظ دوبارہ چھپ گئے ہیں — شروع سے زبانی سنائیں۔'
+                      : 'All words are hidden again — recite from the start.');
+    }
+    if(tmState === 'listening' && tmMicObj){
+      tmState = 'stopping'; tmMicUI();
+      var mic = tmMicObj; tmMicObj = null;
+      mic.stop().then(finish).catch(finish);
+      return;
+    }
+    finish();
+  }
   function tmMicTap(){
     if(tmState === 'listening'){ tmStop(); return; }
     if(tmState !== 'idle') return;
@@ -13300,6 +13324,7 @@ window.AQ_CONTENT_VERSION = 21;
         tmRender();
       });
       tmEl('tmMic').addEventListener('click', tmMicTap);
+      tmEl('tmReset').addEventListener('click', tmReset);
       tmEl('tmPeek').addEventListener('click', function(){
         var box = tmEl('tmText'), on = box.classList.toggle('peek');
         this.textContent = on ? (tmUr() ? 'چھپاؤ' : 'Hide') : (tmUr() ? 'دکھاؤ' : 'Show');
