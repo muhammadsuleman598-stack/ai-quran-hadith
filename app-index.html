@@ -486,6 +486,29 @@ window.AQ_CONTENT_VERSION = 21;
   .tc-mic:disabled{opacity:.6}
   .tc-mic.rec{background:linear-gradient(140deg,#e57373,#c62828);color:#fff}
   .tc-mic.rec svg{stroke:#fff}
+  /* Sir Dec 25: Tilawat start/stop button floating (zoom pill ki tarah) —
+     sirf jab Tilawat Check panel open ho (.on), warna panel display:none
+     honay se ye bhi chhup jata hai. Drag karke move bhi hota hai. */
+  #panel-tilawat.on .tc-card{padding-bottom:96px}
+  #panel-tilawat.on .tc-mic{position:fixed;right:12px;bottom:calc(86px + var(--bottom-pad));
+    z-index:57;width:auto;min-width:212px;max-width:calc(100vw - 24px);min-height:56px;
+    margin:0;padding:8px 20px;box-shadow:0 8px 24px rgba(0,0,0,.38);
+    touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+  #panel-tilawat.on .tc-mic.dragging{cursor:grabbing;box-shadow:0 0 0 3px var(--green-mid),0 10px 26px rgba(0,0,0,.42)}
+  .tc-mic .tc-grip{font-size:13px;line-height:1;letter-spacing:-2px;opacity:.65;flex:0 0 auto}
+  /* Sir Dec 25: ghalti islaah ka green button bhi floating, start/stop pill
+     ke bilkul upar, sirf Tilawat panel open + ghaltiyan mili hon tab. */
+  #panel-tilawat.on #tcFixFloat{position:fixed;right:12px;bottom:calc(152px + var(--bottom-pad));
+    z-index:57;display:flex;flex-direction:column;gap:8px;align-items:flex-end;
+    max-height:42vh;overflow-y:auto;padding:2px}
+  #tcFixFloat[hidden]{display:none!important}
+  .tc-fix-float-btn{display:flex;align-items:center;gap:8px;border:none;border-radius:999px;
+    background:linear-gradient(160deg,#558B2F,#33691E);color:#fff;padding:9px 16px;
+    font-family:inherit;font-size:16px;font-weight:700;line-height:1.9;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:calc(100vw - 24px)}
+  .tc-fix-float-btn .spk{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .tc-fix-float-btn:active{transform:scale(.97)}
   .tc-status{font-size:16px;line-height:2.05;color:#f6e2a0;text-align:center;margin-top:12px;min-height:32px}
   .tc-status.err{color:#ffab91}
   .tc-prog{margin-top:10px}
@@ -3141,7 +3164,8 @@ window.AQ_CONTENT_VERSION = 21;
           </div>
         </div>
         <div class="tc-text" id="tcText" lang="ar" dir="rtl"></div>
-        <button class="tc-mic" id="tcMic" type="button">
+        <button class="tc-mic" id="tcMic" type="button" title="Drag karke jahan chahen move karein">
+          <span class="tc-grip" aria-hidden="true">⋮⋮</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
           <span id="tcMicLabel" lang="ur" dir="rtl">تلاوت شروع کریں</span>
         </button>
@@ -3156,6 +3180,7 @@ window.AQ_CONTENT_VERSION = 21;
           <h3 lang="ur" dir="rtl">غلطی کی اصلاح — آڈیو میں سنیں</h3>
           <div id="tcMistBody"></div>
         </div>
+        <div id="tcFixFloat" hidden></div>
         <div class="tc-hafs" lang="ur" dir="rtl">حفص روایت کے لیے ہے — مشق میں مدد ہے، استاد کا بدل نہیں</div>
       </div>
     </div>
@@ -11483,8 +11508,8 @@ window.AQ_CONTENT_VERSION = 21;
      playAyah) se sunai jati hai — poori ayah, kyunki word-level audio
      app mein maujood nahi. Pehle short Urdu TTS jumla (sirf rehnumai,
      Quran ka lafz TTS se NAHI parhwaya jata), phir qari audio.
-     Mic chalte hue audio NAHI chalaya jata (feedback loop) — islaah
-     session rukne par khud, ya button dabane par chalti hai. */
+     Mic chalte hue audio NAHI chalaya jata (feedback loop). Sir Dec 25:
+     islaah audio khud NAHI chalti — sirf green button tap karne par. */
   function tcSpeakUrGuide(ayah, done){
     if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
     try{
@@ -11580,7 +11605,71 @@ window.AQ_CONTENT_VERSION = 21;
     tcMistakes = {}; tcVibrated = {};
     tcEl('tcMist').hidden = true;
     tcEl('tcMistBody').innerHTML = '';
+    var ff = tcEl('tcFixFloat'); if(ff){ ff.hidden = true; ff.innerHTML = ''; }
     tcRenderText();
+  }
+  /* Floating start/stop pill drag (zoom pill jaisa, Sir Dec 25): direct
+     drag, 8px se kam harkat tap hai; drag ke baad wala click start/stop
+     NAHI karega. Position localStorage mein yaad, screen ke andar clamp. */
+  var tcMicPos = null, tcMicDrag = null, tcMicSuppressClick = false;
+  function tcMicClamp(x, y){
+    var btn = tcEl('tcMic'), w = btn.offsetWidth || 212, h = btn.offsetHeight || 56;
+    return { x: Math.min(Math.max(4, x), Math.max(4, window.innerWidth - w - 4)),
+             y: Math.min(Math.max(4, y), Math.max(4, window.innerHeight - h - 4)) };
+  }
+  function tcMicPlace(p){
+    var btn = tcEl('tcMic');
+    btn.style.left = p.x + 'px'; btn.style.top = p.y + 'px';
+    btn.style.right = 'auto'; btn.style.bottom = 'auto';
+  }
+  function tcMicDragInit(){
+    var btn = tcEl('tcMic');
+    try{ tcMicPos = JSON.parse(localStorage.getItem('aq_tc_mic_pos')); }catch(e){ tcMicPos = null; }
+    if(tcMicPos && typeof tcMicPos.x === 'number' && typeof tcMicPos.y === 'number'){
+      tcMicPos = tcMicClamp(tcMicPos.x, tcMicPos.y); tcMicPlace(tcMicPos);
+    } else tcMicPos = null;
+    btn.addEventListener('pointerdown', function(e){
+      if(e.button !== undefined && e.button !== 0) return;
+      tcMicSuppressClick = false;
+      var r = btn.getBoundingClientRect();
+      tcMicDrag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, active: false };
+    });
+    btn.addEventListener('pointermove', function(e){
+      if(!tcMicDrag || e.pointerId !== tcMicDrag.id) return;
+      var dx = e.clientX - tcMicDrag.sx, dy = e.clientY - tcMicDrag.sy;
+      if(!tcMicDrag.active){
+        if(Math.abs(dx) <= 8 && Math.abs(dy) <= 8) return;
+        tcMicDrag.active = true; tcMicSuppressClick = true;
+        btn.classList.add('dragging');
+        try{ btn.setPointerCapture(tcMicDrag.id); }catch(err){}
+        if(navigator.vibrate) navigator.vibrate(15);
+      }
+      e.preventDefault();
+      tcMicPlace(tcMicClamp(tcMicDrag.ox + dx, tcMicDrag.oy + dy));
+    });
+    function endDrag(e){
+      if(!tcMicDrag || (e && e.pointerId !== tcMicDrag.id)) return;
+      var wasActive = tcMicDrag.active; tcMicDrag = null;
+      btn.classList.remove('dragging');
+      if(wasActive){
+        var r = btn.getBoundingClientRect();
+        tcMicPos = tcMicClamp(r.left, r.top); tcMicPlace(tcMicPos);
+        try{ localStorage.setItem('aq_tc_mic_pos', JSON.stringify(tcMicPos)); }catch(err){}
+        tcMicSuppressClick = true;
+        setTimeout(function(){ tcMicSuppressClick = false; }, 350);
+      }
+    }
+    btn.addEventListener('pointerup', endDrag);
+    btn.addEventListener('pointercancel', endDrag);
+    btn.addEventListener('click', function(e){
+      if(tcMicSuppressClick){ tcMicSuppressClick = false; e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    window.addEventListener('resize', function(){
+      if(tcMicPos && !(tcMicDrag && tcMicDrag.active)){
+        tcMicPos = tcMicClamp(tcMicPos.x, tcMicPos.y); tcMicPlace(tcMicPos);
+      }
+    });
   }
   function tcOpen(){
     if(!tcBuilt){
@@ -11607,7 +11696,14 @@ window.AQ_CONTENT_VERSION = 21;
         if(tcSel.from > tcSel.to){ tcSel.from = tcSel.to; tcEl('tcFrom').value = String(tcSel.from); }
         tcResetMarks();
       });
+      tcMicDragInit();
       tcEl('tcMic').addEventListener('click', tcMicTap);
+      tcEl('tcFixFloat').addEventListener('click', function(e){
+        var b = e.target.closest('[data-tcfix]');
+        if(!b) return;
+        var parts = b.getAttribute('data-tcfix').split(':');
+        tcPlayCorrection(+parts[0], +parts[1]);
+      });
       tcEl('tcMistBody').addEventListener('click', function(e){
         var b = e.target.closest('[data-tcfix]');
         if(!b) return;
@@ -11660,8 +11756,9 @@ window.AQ_CONTENT_VERSION = 21;
   function tcRenderMistakes(final){
     var list = Object.keys(tcMistakes).map(function(k){ return tcMistakes[k]; });
     list.sort(function(x, y){ return (x.location.ayah - y.location.ayah) || (x.location.word - y.location.word); });
-    var box = tcEl('tcMist'), body = tcEl('tcMistBody');
+    var box = tcEl('tcMist'), body = tcEl('tcMistBody'), ff = tcEl('tcFixFloat');
     if(!list.length){
+      if(ff){ ff.hidden = true; ff.innerHTML = ''; }
       if(final){
         box.hidden = false;
         body.innerHTML = '<div class="ok" lang="ur" dir="rtl">ماشاءاللّٰہ! کوئی پکی غلطی نہیں ملی۔</div>';
@@ -11669,14 +11766,18 @@ window.AQ_CONTENT_VERSION = 21;
       return;
     }
     box.hidden = false;
-    var seenAyah = {}, btns = '';
+    var seenAyah = {}, btns = '', floatBtns = '';
     list.forEach(function(m){
       var key = m.location.surah + ':' + m.location.ayah;
       if(seenAyah[key]) return;
       seenAyah[key] = true;
       btns += tcFixBtnHtml(m.location.surah, m.location.ayah, 'tc-fix-btn');
+      floatBtns += tcFixBtnHtml(m.location.surah, m.location.ayah, 'tc-fix-float-btn');
     });
     body.innerHTML = btns;
+    /* Floating green button sirf rukne ke baad (mic chalte hue nahi),
+       aur sirf tap par audio chalegi — autoplay nahi (Sir Dec 25). */
+    if(ff){ ff.innerHTML = floatBtns; ff.hidden = (tcState === 'listening'); }
   }
   function tcOnEvent(e){
     if(!e) return;
@@ -11843,7 +11944,7 @@ window.AQ_CONTENT_VERSION = 21;
       tcMicObj = mic;
       tcState = 'listening';
       tcMicUI();
-      tcStatus('سن رہا ہوں — تلاوت شروع کریں۔ غلطی پر لال نشان اور تھرتھراہٹ آئے گی، صحیح تلفظ رکنے پر آڈیو میں سنایا جائے گا۔');
+      tcStatus('سن رہا ہوں — تلاوت شروع کریں۔ غلطی پر لال نشان اور تھرتھراہٹ آئے گی، رکنے کے بعد صحیح تلفظ سبز بٹن دبا کر سنیں۔');
     }).catch(function(e){
       if(e && (e.name === 'MicrophoneError' || e.reason)){ tcMicError(e); return; }
       if(e && e.message === 'sdk-load'){
@@ -11867,13 +11968,10 @@ window.AQ_CONTENT_VERSION = 21;
       document.querySelectorAll('#tcText .tc-w.sus').forEach(function(el){ el.classList.remove('sus'); });
       tcRenderMistakes(true);
       var n = Object.keys(tcMistakes).length;
-      tcStatus(n ? 'تلاوت مکمل — ' + n + ' غلطی' + (n === 1 ? '' : 'اں') + ' ملیں۔ صحیح تلفظ آڈیو میں سنیں۔'
+      tcStatus(n ? 'تلاوت مکمل — ' + n + ' غلطی' + (n === 1 ? '' : 'اں') + ' ملیں۔ صحیح تلفظ سننے کے لیے سبز بٹن دبائیں۔'
                  : 'تلاوت مکمل — کوئی پکی غلطی نہیں ملی۔');
-      if(n){
-        var first = Object.keys(tcMistakes).map(function(k){ return tcMistakes[k]; })
-          .sort(function(x, y){ return (x.location.ayah - y.location.ayah) || (x.location.word - y.location.word); })[0];
-        if(first) tcPlayCorrection(first.location.surah, first.location.ayah);
-      }
+      /* Sir Dec 25: islaah audio khud NAHI chalegi — user green
+         (floating) button tap kare to hi tcPlayCorrection chalega. */
     }).catch(function(){
       tcState = 'idle';
       tcSetPickersEnabled(true);

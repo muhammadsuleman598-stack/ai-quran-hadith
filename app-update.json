@@ -1,6 +1,6 @@
 {
- "version": 25,
+ "version": 26,
  "index_url": "https://raw.githubusercontent.com/muhammadsuleman598-stack/ai-quran-hadith/main/app-index.html",
- "sha256": "549bfbcad281c8ff00ba39345960ee7d54428827bac9841e345f1d7c2ff98b50",
- "note": "Quran Ai v25: Tilawa model apne GitHub mirror se load, tilawa.dev fallback"
+ "sha256": "c83be3971bc9558039f3b7176fb06e9526d6be56ef4f139bb537689b02594c27",
+ "note": "Quran Ai v26: Tilawat start/stop floating draggable button (sirf Tilawat Check panel mein), islaah audio autoplay band — green floating button tap par chalegi"
 }
